@@ -8,7 +8,7 @@
 
 ## As limitações que o projeto deve respeitar (técnicas, legais ou operacionais).
 
-*RE01 (Segurança de Dados): O sistema deve estar em conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo que dados sensíveis do paciente não fiquem expostos em telas públicas.
+* RE01 (Segurança de Dados): O sistema deve estar em conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo que dados sensíveis do paciente não fiquem expostos em telas públicas.
 * RE02 (Infraestrutura): A aplicação deve funcionar exclusivamente na rede Wi-Fi interna do hospital por questões de segurança cibernética.
 * RE03 (Interface): O terminal do paciente deve ter interface de alta acessibilidade (ícones grandes e alto contraste) para atender pessoas com limitações visuais ou motoras.
 * RE04 (Dispositivos): A versão para a equipe deve ser compatível com sistemas Android e iOS, cobrindo os modelos de smartphones e tablets homologados pelo hospital.
