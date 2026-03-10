@@ -1,4 +1,4 @@
-1. História do Paciente (Foco em Autonomia e Redução de Ansiedade): Como um paciente internado, eu quero selecionar o motivo da minha assistência (ex: dor, higiene ou conforto) através de ícones simples em um tablet, para que eu receba o atendimento correto sem precisar esperar que um enfermeiro venha apenas para perguntar o que eu preciso.
+1. História do Paciente idoso (Foco em Autonomia e Redução de Ansiedade): Como um paciente internado, eu quero selecionar o motivo da minha assistência (ex: dor, higiene ou conforto) através de ícones simples em um celular (desktop), para que eu receba o atendimento correto sem precisar esperar que um enfermeiro venha apenas para perguntar o que eu preciso.
 
 * Valor: Reduz o tempo de triagem e dá visibilidade ao paciente.
 * Critérios de Aceite (Testável):
