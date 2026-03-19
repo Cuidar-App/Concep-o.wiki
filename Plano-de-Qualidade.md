@@ -1,15 +1,3 @@
-O QUE FOI SOLICITADO PELO PROFESSOR: A página deverá obrigatoriamente conter:
-
-1. Índice pretendido para os atributos de qualidade relevantes
-
-* Identificação dos atributos relevantes para o projeto, com uma breve justificativa
-* Definição de metas quantitativas ou critérios mensuráveis para cada atributo.
-
-2. Metodologia para validação do índice obtido
-
-* Descrição das métricas utilizadas.
-* Ferramentas ou procedimentos de medição.
-
 ## Plano de Qualidade: Sistema de Gestão de Chamados Hospitalares
 
 1. Funcionalidade e Completude (Adequação Funcional): O objetivo aqui é garantir que o sistema faça tudo o que foi planejado no levantamento de requisitos.
