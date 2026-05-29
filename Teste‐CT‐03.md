@@ -1,4 +1,4 @@
-🔵 **Técnica: Análise de Valor de Borda (AVB)**
+ **Técnica: Análise de Valor de Borda (AVB)**
 
 ### CT-03 - Transição de Status do Chamado do Paciente (Aceite)
 
