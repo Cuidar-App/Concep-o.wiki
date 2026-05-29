@@ -8,16 +8,15 @@ Selecione um caso de teste abaixo para visualizar suas pré-condições, cenári
 
 ###  Partição de Equivalência (PE)
 
-* [[CT-01 - Validação de Categorias de Solicitação do Paciente (Aceite)|Teste-CT-01]]
-* [[CT-02 - Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)|Teste-CT-02]]
-* [[Adicione o próximo teste aqui|Nome-da-Pagina-Wiki]]
+* [[CT-01 - Validação de Categorias de Solicitação do Paciente (Aceite)]]
+* [[CT-02 - Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)]]
 
 ###  Análise de Valor de Borda (AVB)
 
-* [[CT-03 - Alerta de Tempo Limite de Atendimento (Controle de Falha)|Teste-CT-03]]
-* [[Adicione o próximo teste aqui|Nome-da-Pagina-Wiki]]
+* [[CT-03 - Transição de Status do Chamado do Paciente (Aceite)]]
+* [[CT-04 - Registro do Tempo de Atendimento da Higiene (Controle de Falha)]]
 
 ###  Tabela de Decisão (TD)
 
-* [[Adicione um teste de Tabela de Decisão aqui|Nome-da-Pagina-Wiki]]
-* [[Adicione o próximo teste aqui|Nome-da-Pagina-Wiki]]
+* [[CT-05 - Regras de Notificação e Núcleos para Enfermagem (Aceite)]]
+* [[CT-06 - Visibilidade e Atendimento de Chamados por Perfil (Controle de Falha)]]
