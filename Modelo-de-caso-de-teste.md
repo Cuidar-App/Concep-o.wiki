@@ -28,15 +28,15 @@ Esta página centraliza o acesso aos casos de teste individuais modelados para o
 
 **Partição de Equivalência (PE)**
 
-* [CT-01: Validação de Categorias de Solicitação do Paciente (Aceite)](#)
-* [CT-02: Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)](#)
+* [[Validação de Categorias de Solicitação do Paciente (Aceite)|Teste‐CT‐01]](#)
+* [[Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)|Teste‐CT‐02]](#)
 
 **Análise de Valor de Borda (AVB)**
 
-* [CT-03: Transição de Status do Chamado do Paciente (Aceite)](#)
-* [CT-04: Registro do Tempo de Atendimento da Higiene (Controle de Falha)](#)
+* [[Transição de Status do Chamado do Paciente (Aceite)|Teste‐CT‐03]](#)
+* [[Registro do Tempo de Atendimento da Higiene (Controle de Falha)|Teste‐CT‐04]](#)
 
 **Tabela de Decisão (TD)**
 
-* [CT-05: Regras de Notificação e Cores para Enfermagem (Aceite)](#)
-* [CT-06: Visibilidade e Atendimento de Chamados por Perfil (Controle de Falha)](#)
+* [[Regras de Notificação e Núcleos para Enfermagem (Aceite)|Teste‐CT‐05]](#)
+* [[Visibilidade e Atendimento de Chamados por Perfil (Controle de Falha)|Teste‐CT‐06]](#)
