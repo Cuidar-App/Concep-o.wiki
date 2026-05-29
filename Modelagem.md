@@ -4,11 +4,11 @@ Bem-vindo ao índice central de modelagem de testes. Esta página documenta as e
 
 Selecione um caso de teste abaixo para visualizar suas pré-condições, cenários, passos e dados de entrada detalhados.
 
----
+--- [[Texto que vai aparecer|Nome-exato-da-pagina-filha]]
 
 ###  Partição de Equivalência (PE)
 
-* [[CT-01 - Validação de Categorias de Solicitação do Paciente (Aceite)]]
+* [[Validação de Categorias de Solicitação do Paciente (Aceite)|CT-01]]
 * [[CT-02 - Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)]]
 
 ###  Análise de Valor de Borda (AVB)
