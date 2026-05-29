@@ -87,3 +87,34 @@ A estrutura está dividida em 6 tabelas para representar a distribuição de esc
 
 * Histórias de Usuário / Requisitos Vinculados: US07 (Rouparia e Higiene), US09 (Pedido Limpeza), US16 (Painel de Chamados), US20 (Filtrar por Setor), RNF06 (Segurança LGPD).
 * Modos de Falha Vinculados: F21, F22, F23, F24, F25.
+
+| Teste | US07 | US09 | US16 | US20 | RNF06 | F21 | F22 | F23 | F24 | F25 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| T21 | A | - | - | - | - | - | - | - | - | - |
+| T22 | - | I | - | - | - | - | - | - | - | - |
+| T23 | - | - | A | - | - | - | - | - | - | - |
+| T24 | - | - | - | A | - | - | - | - | - | - |
+| T25 | - | - | - | - | I | - | - | - | - | - |
+| TF21 | - | - | - | - | - | A | - | - | - | - |
+| TF22 | - | - | - | - | - | - | A | - | - | - |
+| TF23 | - | - | - | - | - | - | - | I | - | - |
+| TF24 | - | - | - | - | - | - | - | - | A | - |
+| TF25 | - | - | - | - | - | - | - | - | - | I |
+
+### Matriz do Integrante 6 (Banco de Dados e Auditoria - Rastreabilidade SLA)
+
+* Histórias de Usuário / Requisitos Vinculados: US18 (Iniciar chamado), US21 (Registrar Tempo), RN03 (Ciclo de Vida), RN05 (Tempo de Resposta SLA), RNF11 (Integridade de Logs).
+* Modos de Falha Vinculados: F26, F27, F28, F29, F30.
+
+| Teste | US18 | US21 | RN03 | RN05 | RNF11 | F26 | F27 | F28 | F29 | F30 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| T26 | A | - | - | - | - | - | - | - | - | - |
+| T27 | - | I | - | - | - | - | - | - | - | - |
+| T28 | - | - | A | - | - | - | - | - | - | - |
+| T29 | - | - | - | A | - | - | - | - | - | - |
+| T30 | - | - | - | - | I | - | - | - | - | - |
+| TF26 | - | - | - | - | - | A | - | - | - | - |
+| TF27 | - | - | - | - | - | - | A | - | - | - |
+| TF28 | - | - | - | - | - | - | - | I | - | - |
+| TF29 | - | - | - | - | - | - | - | - | R | - |
+| TF30 | - | - | - | - | - | - | - | - | - | A |
