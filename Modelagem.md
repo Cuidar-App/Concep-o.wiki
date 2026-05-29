@@ -8,7 +8,7 @@ Selecione um caso de teste abaixo para visualizar suas pré-condições, cenári
 
 ###  Partição de Equivalência (PE)
 
-* [[Validação de Categorias de Solicitação do Paciente (Aceite)|CT-01]]
+* [[Validação de Categorias de Solicitação do Paciente (Aceite)|Teste‐CT‐01]]
 * [[CT-02 - Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)]]
 
 ###  Análise de Valor de Borda (AVB)
