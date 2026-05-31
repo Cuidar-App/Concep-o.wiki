@@ -41,7 +41,7 @@ CT01 - Validar Particao de Equivalencia Positiva na Interface
 Teste Automatizado 2: Aceitação de Input Limite no Front-end
 Técnica Aplicada: Análise de Valor Limite (Fronteira UI / HTML5).
 
-Modelagem Detalhada e Critérios:
+### Modelagem Detalhada e Critérios:
 
 Objetivo do Critério: O frontend possui suas próprias regras de validação nativas. O objetivo é garantir que a interface gráfica respeite o limite inferior válido estipulado pelo negócio (0) e não bloqueie o fluxo do usuário antes mesmo de chegar na API.
 
