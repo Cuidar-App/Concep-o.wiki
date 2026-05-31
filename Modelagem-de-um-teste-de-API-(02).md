@@ -66,7 +66,7 @@ Body (JSON):
 {
   "pacienteNome": "Marcos Antônio",
   "cpf": "99988877766",
-  "idade": -1,
+  "idade": - um,
   "pressaoArterial": "13/9",
   "temperatura": 36.8,
   "sintomas": "Tontura",
