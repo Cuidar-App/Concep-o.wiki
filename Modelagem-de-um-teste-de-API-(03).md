@@ -40,3 +40,23 @@ pm.test("A resposta deve conter os dados da internação gerada", function () {
     pm.expect(jsonData).to.have.property("idInternacao");
 }); -> (Anexar print do Postman com o Status 200 OK e o JSON de retorno)
 
+Teste de API 2: Motivo de Internação com 1 CaractereTécnica Aplicada: Análise do Valor Limite (Boundary Value Analysis).Modelagem Detalhada e Critérios:Objetivo do Critério: Testar a fronteira inferior de um campo de texto obrigatório. Como o sistema exige justificativa para a auditoria, o campo não pode ser vazio, mas qual o limite mínimo aceitável?Mapeamento das Bordas (Foco no campo motivo):  Limite Inferior Válido (Alvo deste teste): String com tamanho 1 (ex: "A").Limite Inferior Inválido: String com tamanho 0 (vazia "").Valores Escolhidos e Justificativa: Enviamos o texto "E" (simulando "Emergência" abreviado). O sistema deve ser capaz de registrar a internação sem disparar erros de "texto muito curto", garantindo o cumprimento do Critério de Aceite 3 da HU-013.
+Implementação (Postman):
+
+Endpoint: POST /internacoes
+
+[cite: 3]
+
+Body (JSON):
+
+{
+  "idPaciente": 106,
+  "idLeito": 23,
+  "motivo": "E"
+}
+
+Validação (Aba Tests):
+
+pm.test("Aceita borda válida de string (1 caractere) com Status 200 OK", function () {
+    pm.response.to.have.status(200);
+});
