@@ -1,5 +1,3 @@
-Guilherme: dois teste 
-
 # Relatório de Testes de Software - AppCuidar+
 
 **Responsável:** Guilherme  
@@ -30,7 +28,8 @@ Guilherme: dois teste
   "nivelUrgencia": "AMARELO"
 }
 
-* **Validação (Aba Tests):
+
+**Validação (Aba Tests):
 
 pm.test("Status code é 200 OK - Partição Válida Aceita", function () {
     pm.response.to.have.status(200);
@@ -69,7 +68,7 @@ Body (JSON):
   "nivelUrgencia": "VERDE"
 }
 
-* **Validação (Aba Tests):
+**Validação (Aba Tests):
 
 pm.test("Processa limite inferior válido (Idade 0) sem gerar exceção de validação", function () {
     pm.response.to.have.status(200);
