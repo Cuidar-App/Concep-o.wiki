@@ -1,15 +1,15 @@
 Patrícia: 02 testes
 
-# 🧪 Relatório de Testes de Software - AppCuidar+
+# Relatório de Testes de Software - AppCuidar+
 
-**Responsável:** Integrante 03  
+**Responsável:** Patrícia
 **Módulo:** Internação e Leitos (História de Usuário: HU-013 - Persona Roberto)  
 **Foco:** Caminho Feliz (Integridade Referencial) e Limites Mínimos de Texto  
 **Data:** 31/05/2026  
 
 ---
 
-## ⚙️ Parte 1: Testes de API (Postman)
+## Parte 1: Testes de API (Postman)
 
 ### Teste de API 1: Cadastro de Internação com IDs Válidos
 * **Técnica Aplicada:** Particionamento de Equivalência.
