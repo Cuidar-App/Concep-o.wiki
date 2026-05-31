@@ -5,9 +5,6 @@ Patrícia: 02 testes
 **Responsável:** Patrícia
 **Módulo:** Internação e Leitos (História de Usuário: HU-013 - Persona Roberto)  
 **Foco:** Caminho Feliz (Integridade Referencial) e Limites Mínimos de Texto  
-**Data:** 31/05/2026  
-
----
 
 ## Parte 1: Testes de API (Postman)
 
@@ -60,3 +57,4 @@ Validação (Aba Tests):
 pm.test("Aceita borda válida de string (1 caractere) com Status 200 OK", function () {
     pm.response.to.have.status(200);
 });
+-> (Anexar print do Postman comprovando a aceitação do limite)
