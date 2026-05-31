@@ -2,53 +2,50 @@
 
 Nesta seção, definimos as personas (quem usa) e suas respectivas histórias (o que precisam e por quê), estabelecendo os critérios necessários para os testes de software.
 
-# 1. Persona: Sr. Joaquim (Paciente Idoso)
-Perfil: 72 anos, em recuperação pós-cirúrgica, possui dificuldade de locomoção, mas utiliza smartphone para falar com a família.
+## 1. Persona: Clara (Enfermeira da Triagem)
 
-Dores: Sente-se ansioso por não saber quando será atendido e tem receio de "atrapalhar" a enfermagem com dúvidas simples.
+**Perfil:** 35 anos, trabalha no pronto-socorro há 8 anos. Lida com alta demanda de pacientes diários e precisa de sistemas rápidos, intuitivos e que não travem durante a solicitação de pedidos.
 
-História do Paciente (Foco em Autonomia e Redução de Ansiedade): Como um paciente internado (Sr. Joaquim), eu quero selecionar o motivo da minha assistência (ex.: dor, higiene ou conforto) através de ícones simples em um dispositivo móvel, para que eu receba o atendimento correto sem precisar esperar que um enfermeiro venha apenas para perguntar o que eu preciso.
+**Dores:** Perde muito tempo digitando dados repetitivos, sente-se ansiosa quando o sistema falha em salvar informações críticas e teme que erros de digitação classifiquem a prioridade do paciente de forma incorreta.
 
-Valor: Reduz o tempo de triagem e dá visibilidade ao status do atendimento para o paciente.
+**História da Enfermeira (Foco em Precisão e Velocidade):** Como uma enfermeira da triagem (Clara), eu quero registrar os dados vitais e classificar o nível de urgência do paciente através de solicitações ágil no sistema, para que ele seja direcionado ao atendimento médico correto sem risco de perda de informações.
 
-Critérios de Aceite (Testável):
+**Valor:** Reduz o tempo de fila na recepção e garante a segurança clínica do paciente priorizando o atendimento adequadamente.
 
-* O sistema deve exibir pelo menos 4 categorias de botões grandes com ícones e texto.
+**Critérios de Aceite (Testável):**
+* O sistema deve processar com sucesso a triagem apenas se todos os campos (nome, CPF, idade, pressão arterial, temperatura, sintomas e nível de urgência) estiverem preenchidos com os formatos corretos esperados pela API[cite: 1].
+* O sistema deverá bloquear o envio e retornar erro (Status 400) se for inserido texto no campo numérico de `idade`[cite: 1].
+* O sistema deve permitir o cadastro de recém-nascidos, aceitando o valor "0" no campo numérico de `idade`[cite: 1].
+* O sistema deverá impedir a requisição e exibir um erro de validação caso a `idade` enviada seja negativa (Ex.: "-1")[cite: 1].
 
-* Ao clicar, o sistema deverá exibir uma mensagem confirmando: "Solicitação enviada com sucesso".
+## 2. Persona: Roberto (Atendente de Internação)
 
-* O paciente deve conseguir visualizar o status atual: "Aguardando", "Em atendimento" ou "Concluído".
+**Perfil:** 28 anos, muito focado em processos burocráticos. Utiliza o sistema do hospital durante todo o seu turno para cruzar dados de entrada de pacientes com a disponibilidade atual de quartos e leitos.
 
-# 2. Persona: Enfª. Cláudia (Enfermagem de Plantão)
-Perfil: 35 anos, lida com alta carga de trabalho e múltiplos pacientes simultâneos.
+**Dores:** Sente-se frustrado e sobrecarregado quando o sistema permite alocar pacientes em leitos inexistentes ou não exige a justificativa de internação, causando retrabalho e advertências da equipe de auditoria hospitalar.
 
-Dores: Sofre com o excesso de alarmes sonoros irrelevantes que interrompem procedimentos clínicos críticos.
+**História do Atendente (Foco em Integridade e Rastreabilidade):** Como um atendente de internação (Roberto), eu quero vincular o ID de um paciente a um ID de leito específico e informar o motivo, para que o painel de ocupação do hospital seja atualizado automaticamente e a auditoria tenha o registro da alocação.
 
-História da Enfermagem (Foco em Priorização e Foco Clínico): Como enfermeira de plantão (Cláudia), eu quero receber notificações categorizadas por cores (Vermelho para Urgência, Azul para Conforto) no dispositivo na área hospitalar, para que eu possa priorizar casos críticos e ignorar chamados que não são de competência da enfermagem.
+**Valor:** Previne a superlotação por registros "fantasmas", evita erros de alocação de leito e mantém a documentação hospitalar íntegra.
 
-Valor: Evita a fadiga de alarmes e otimiza o ritmo da equipe técnica.
+**Critérios de Aceite (Testável):**
+* O sistema deve criar a internação (Status 200) apenas ao receber identificadores (`idPaciente` e `idLeito`) que já existam previamente no banco de dados[cite: 1].
+* O sistema deverá rejeitar a criação da internação (Status 404/400) caso o `idPaciente` informado não conste nos registros do hospital[cite: 1].
+* O sistema deve validar a operação com sucesso mesmo que o preenchimento do campo `motivo` contenha apenas 1 caractere[cite: 1].
+* O sistema deverá impedir a internação e exigir correção caso o campo `motivo` seja enviado completamente vazio (0 caracteres)[cite: 1].
 
-Critérios de Aceite (Testável):
+## 3. Persona: Dona Marta (Paciente Recém-alta)
 
-* Chamados de "Dor Forte" (Urgência) devem disparar um alerta visual vermelho e vibração contínua.
+**Perfil:** 55 anos, acabou de passar por uma internação de 5 dias no hospital. Possui familiaridade média com smartphones, utilizando-os diariamente para aplicativos de mensagens e redes sociais básicas.
 
-* A enfermeira deve conseguir dar o "Aceite" no chamado com apenas um toque na tela.
+**Dores:** Deseja avaliar a equipe e agradecer o bom atendimento de alguns enfermeiros, mas não tem paciência para preencher longos formulários de papel ou questionários complexos na saída do hospital.
 
-* RN01: Chamados de "Limpeza" não devem aparecer na lista da enfermagem.
+**História da Paciente (Foco em Feedback e Simplicidade):** Como uma paciente que acabou de receber alta (Dona Marta), eu quero selecionar uma nota e enviar um comentário curto usando o aplicativo no celular, para que a diretoria do hospital saiba rapidamente como foi a minha experiência de internação.
 
-# 3. Persona: Ricardo (Equipe de Apoio e Higiene)
-Perfil: 40 anos, responsável pela logística de limpeza dos leitos.
+**Valor:** Facilita a coleta de métricas reais de satisfação e fornece dados valiosos para a melhoria contínua da administração hospitalar.
 
-Dores: Depende de o enfermeiro ligar ou passar o rádio para saber que um leito precisa de limpeza, gerando atrasos.
-
-História da Equipe de Apoio (Foco em Descentralização): Como colaborador da equipe de Higiene/Limpeza (Ricardo), eu quero visualizar no meu painel apenas as comunicações de higienização de leito enviadas pelos pacientes, para que eu possa atender a demanda diretamente sem depender de intermediação da enfermagem.
-
-Valor: Desafoga o posto de enfermagem e agiliza a rotina operacional de limpeza.
-
-Critérios de Aceite (Testável):
-
-* O sistema deve listar o número do leito e a hora exata da solicitação.
-
-* O colaborador deve poder marcar o chamado como "Concluído" no app.
-
-* O tempo de atendimento (abertura até a conclusão) deve ser registrado automaticamente no banco de dados para auditoria.
+**Critérios de Aceite (Testável):**
+* O sistema deve aceitar e vincular com sucesso a avaliação à internação quando for enviada a nota mínima permitida pela escala, que é o valor "1"[cite: 1].
+* O sistema deve aceitar e salvar a requisição quando for enviada a nota máxima da escala de satisfação, que é o valor "5"[cite: 1].
+* O sistema deverá retornar erro (Status 400) e não processar a avaliação caso seja enviada uma pontuação abaixo da escala, como o valor "0"[cite: 1].
+* O sistema deverá rejeitar a operação e retornar erro (Status 400) caso seja enviada uma nota superior ao máximo permitido, como o valor "6"[cite: 1].
