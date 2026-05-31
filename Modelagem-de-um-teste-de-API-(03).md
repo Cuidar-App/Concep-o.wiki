@@ -32,8 +32,10 @@ Validação (Aba Tests):
 pm.test("Status code é 200 OK - Internação criada com sucesso", function () {
     pm.response.to.have.status(200);
 });
+
 pm.test("A resposta deve conter os dados da internação gerada", function () {
     var jsonData = pm.response.json();
+
     pm.expect(jsonData).to.have.property("idInternacao");
 }); -> (Anexar print do Postman com o Status 200 OK e o JSON de retorno)
 
