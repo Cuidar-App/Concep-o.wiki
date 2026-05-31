@@ -1,25 +1,23 @@
-Guilherme
+## Responsável: Guilherme
 
-Testes de Interface de Usuário (UI) com Robot Framework
+**Testes de Interface de Usuário (UI) com Robot Framework**
 
-**Responsável:** Guilherme
+**Teste Automatizado 1:** Cadastro Front-end Válido
+**Técnica Aplicada:** Particionamento de Equivalência (Fluxo de UI).
 
-Teste Automatizado 1: Cadastro Front-end Válido
-Técnica Aplicada: Particionamento de Equivalência (Fluxo de UI).
+**Modelagem Detalhada e Critérios:**
 
-Modelagem Detalhada e Critérios:
+**Objetivo do Critério:** Validar se a interface gráfica consegue coletar os dados de uma partição válida, formatá-los corretamente e exibir o feedback visual adequado após a resposta do backend.
 
-Objetivo do Critério: Validar se a interface gráfica consegue coletar os dados de uma partição válida, formatá-los corretamente e exibir o feedback visual adequado após a resposta do backend.
+**Critérios de Interação:** O teste simula a Persona Clara inserindo dados da classe válida. A asserção principal é garantir que o DOM (Document Object Model) seja atualizado com a mensagem de sucesso.
 
-Critérios de Interação: O teste simula a Persona Clara inserindo dados da classe válida. A asserção principal é garantir que o DOM (Document Object Model) seja atualizado com a mensagem de sucesso.
+### Código Fonte (Robot):
 
-Código Fonte (Robot):
-
-*** Settings ***
+***Settings***
 Library    SeleniumLibrary
 Test Teardown    Close Browser
 
-*** Test Cases ***
+***Test Cases***
 CT01 - Validar Particao de Equivalencia Positiva na Interface
     Open Browser    http://localhost:3000/triagem    chrome
     Maximize Browser Window
@@ -49,11 +47,11 @@ Objetivo do Critério: O frontend possui suas próprias regras de validação na
 
 Código Fonte (Robot):
 
-*** Settings ***
+***Settings***
 Library    SeleniumLibrary
 Test Teardown    Close Browser
 
-*** Test Cases ***
+***Test Cases***
 CT02 - Validar Limite Inferior Válido no Input do HTML
     Open Browser    http://localhost:3000/triagem    chrome
     Maximize Browser Window
