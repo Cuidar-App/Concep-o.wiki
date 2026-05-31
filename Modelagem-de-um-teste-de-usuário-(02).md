@@ -46,7 +46,7 @@ Código Fonte (Robot):
 Library    SeleniumLibrary
 Test Teardown    Close Browser
 
-*** Test Cases ***
+***Test Cases***
 CT04 - Validar Limite Inferior Invalido (HTML5)
     Open Browser    http://localhost:3000/triagem    chrome
     Maximize Browser Window
