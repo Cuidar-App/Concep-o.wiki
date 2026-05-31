@@ -3,7 +3,9 @@ Wemerson: 02 testes
 # Relatório de Testes de Software - AppCuidar+
 
 **Responsável:** Wemerson
+
 **Módulo:** Avaliação de Atendimento (História de Usuário: HU-014 - Persona Dona Marta)  
+
 **Foco:** Limite Superior (Teto) e Proteção de Dados fora de Escala  
 
 ## Parte 1: Testes de API (Postman)
