@@ -1,6 +1,0 @@
-Para que o sistema seja eficaz, ele deve atacar pontos específicos:
-
-* Descentralização de Chamados: Direcionar automaticamente pedidos de infraestrutura (ex: lâmpada queimada) para a Manutenção e pedidos de higiene para a Limpeza, sem que o enfermeiro precise atuar como "telefonista".
-* Categorização de Urgência: Priorizar visualmente no painel da equipe as solicitações de natureza clínica (dor, falta de ar) sobre as solicitações de conforto.
-* Rastreabilidade e Auditoria: Registrar o tempo exato entre a abertura do chamado, o aceite pelo profissional e a conclusão da tarefa (SLA).
-* Redução de Ruído Hospitalar: Substituir ou complementar os alarmes sonoros por notificações silenciosas em dispositivos móveis da equipe, contribuindo para o silêncio hospitalar e recuperação do paciente.
