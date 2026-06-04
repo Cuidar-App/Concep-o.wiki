@@ -1,21 +1,33 @@
-## Restrições: As regras definem como o software se comportar em situações específicas.
+# Regras de Negócio, Restrições e Premissas (Foco na Atividade)
 
-* RN01 - Triagem Automática - Solicitações de infraestrutura (ex: lâmpada, ar-condicionado) devem ser enviadas diretamente à Manutenção, sem passar pela triagem da Enfermagem.
-* RN02 - Escalonamento de Alerta - Se um chamado de "Emergência/Dor Forte" não for aceito em até 3 minutos, o sistema deve notificar automaticamente o Supervisor da ala.
-* RN03 - Exclusividade de Chamado - Um chamado só pode ser "aceito" por um profissional por vez, evitando que dois enfermeiros se desloquem para a mesma tarefa.
-* RN04 - Encerramento de Ciclo - O chamado só é considerado "Finalizado" quando o profissional confirma o atendimento no dispositivo (podendo exigir uma confirmação opcional do paciente).
-* RN05 - Priorização Clínica - Chamados classificados como "Saúde/Socorro" sempre aparecerão no topo da lista da equipe, independentemente da ordem de chegada.
+Este documento reúne as diretrizes operacionais, limitações tecnológicas, restrições legais e premissas de projeto que regem o desenvolvimento e a implantação da plataforma de gestão de solicitações hospitalares.
 
-## As limitações que o projeto deve respeitar (técnicas, legais ou operacionais).
+---
 
-* RE01 (Segurança de Dados): O sistema deve estar em conformidade com a LGPD (Lei Geral de Proteção de Dados), garantindo que dados sensíveis do paciente não fiquem expostos em telas públicas.
-* RE02 (Infraestrutura): A aplicação deve funcionar exclusivamente na rede Wi-Fi interna do hospital por questões de segurança cibernética.
-* RE03 (Interface): O terminal do paciente deve ter interface de alta acessibilidade (ícones grandes e alto contraste) para atender pessoas com limitações visuais ou motoras.
-* RE04 (Dispositivos): A versão para a equipe deve ser compatível com sistemas Android e iOS, cobrindo os modelos de smartphones e tablets homologados pelo hospital.
+## 1. Regras de Negócio (Foco na Atividade)
 
-## Premissas: O que acreditamos ser verdade para que o projeto tenha sucesso.
+* **RN01 - Direcionamento de Chamados Não Clínicos:** Solicitações de infraestrutura e manutenção possuem fluxo direto para os setores operacionais, sem necessidade de validação ou triagem pela equipe de enfermagem.
+* **RN02 - Escalonamento de Segurança:** Chamados categorizados como "Emergência" ou "Dor Forte" sem aceite em até 3 minutos exigem a notificação imediata da supervisão da ala para garantir a assistência tempestiva.
+* **RN03 - Unicidade de Atendimento:** Cada chamado permite o aceite de apenas um profissional por vez, assegurando a otimização dos recursos humanos e evitando a duplicidade de deslocamento.
+* **RN04 - Validação de Encerramento:** A conclusão do atendimento é condicionada à confirmação presencial do profissional no dispositivo móvel, garantindo que o ciclo só seja fechado após a assistência realizada no leito.
+* **RN05 - Precedência de Risco Clínico:** A prioridade de atendimento é regida pela gravidade da solicitação (Saúde/Socorro), possuindo precedência absoluta sobre a ordem cronológica de chegada no fluxo de trabalho das equipes.
 
-* PR01 (Conectividade): Assume-se que o hospital possui cobertura de Wi-Fi estável em todas as áreas de internação e postos de enfermagem.
-* PR02 (Adesão da Equipe): Parte-se do princípio de que os profissionais utilizarão dispositivos móveis (corporativos ou próprios) durante todo o turno de trabalho.
-* PR03 (Integração): Premissa de que o sistema poderá consultar a base de dados do hospital (HIS) para identificar qual paciente ocupa qual leito, evitando cadastros manuais.
-* PR04 (Treinamento): Assume-se que haverá um programa de capacitação para que pacientes e acompanhantes saibam operar o terminal no momento da internação.
+---
+
+## 2. Restrições do Projeto (Técnicas, Legais e Operacionais)
+
+* **RE01 - Conformidade Legal (LGPD):** Obrigatoriedade de alinhamento com as diretrizes da Lei Geral de Proteção de Dados, vedando a exibição ou exposição de dados sensíveis e históricos clínicos de pacientes em telas de acesso público ou coletivo.
+* **RE02 - Delimitação de Infraestrutura de Rede:** Operação restrita e exclusiva sob a infraestrutura de Wi-Fi interna homologada pelo hospital, agindo como mecanismo mandatório de segurança cibernética e isolamento de tráfego.
+* **RE03 - Padrão de Acessibilidade de Interface:** Interface do terminal do paciente projetada sob diretrizes estritas de alta acessibilidade (elementos visuais expandidos, tipografia adequada e paleta de alto contraste) para viabilizar o uso por indivíduos com limitações motoras ou visuais decorrentes da idade avançada.
+* **RE04 - Ecossistema de Dispositivos Suportados:** Compatibilidade nativa obrigatória com os sistemas operacionais Android e iOS, limitada aos modelos de smartphones e tablets formalmente homologados pelo setor de TI da instituição hospitalar.
+
+---
+
+## 3. Premissas de Sucesso do Projeto
+
+* **PR01 - Infraestrutura de Conectividade:** Existência de cobertura integral, estável e de alta disponibilidade de sinal Wi-Fi em todas as dependências de internação, corredores e postos de enfermagem da instituição.
+* **PR02 - Engajamento e Adesão Operacional:** Utilização contínua e ativa de dispositivos móveis (corporativos ou particulares validados) por parte da equipe assistencial durante a totalidade de seus turnos de trabalho.
+* **PR03 - Integração com Sistemas Legados (HIS):** Disponibilização de chaves de API, documentação técnica ou barramentos de integração para consulta direta à base de dados do Sistema de Informação Hospitalar (HIS), viabilizando a sincronização automatizada da ocupação de leitos.
+* **PR04 - Capacitação Continuada:** Disponibilidade de um programa institucional estruturado de ambientação e treinamento rápido conduzido pela equipe de triagem para os pacientes idosos e seus respectivos acompanhantes no ato da admissão hospitalar.
+* **PR05 - Domínio de Usabilidade:** Adoção de padrões de design de interface simplificados e intuitivos (Heurísticas de Nielsen), assumindo que o público-alvo idoso possui familiaridade básica pregressa com interações em telas sensíveis ao toque (touchscreen).
+* **PR06 - Disponibilidade de APIs de Terceiros:** Fornecimento e estabilidade das APIs de comunicação e SDKs por parte das fabricantes de hardware (dispositivos móveis e wearables/smartwatches), permitindo o recebimento e o envio de alertas de vibração e notificações push sem bloqueios dos sistemas operacionais.
