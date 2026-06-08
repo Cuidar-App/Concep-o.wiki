@@ -1,4 +1,4 @@
-Tabela FMEA
+## Tabela FMEA
 
 | Ref. | Função / Critério de Aceite | Modo de Falha do Produto | Efeito da Falha | Causa Potencial | S | O | D | RPN | Ação Recomendada |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
