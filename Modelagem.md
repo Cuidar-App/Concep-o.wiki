@@ -1,6 +1,6 @@
 #  Modelagem de Casos de Teste - AppCuidar+
 
-Bem-vindo ao índice central de modelagem de testes. Esta página documenta as estratégias de validação de qualidade, agrupando os casos de teste pelas técnicas de caixa preta aplicadas no escopo do projeto.
+Índice central de modelagem de testes. Esta página documenta as estratégias de validação de qualidade, agrupando os casos de teste pelas técnicas de caixa preta aplicadas no escopo do projeto.
 
 Selecione um caso de teste abaixo para visualizar suas pré-condições, cenários, passos e dados de entrada detalhados.
 
