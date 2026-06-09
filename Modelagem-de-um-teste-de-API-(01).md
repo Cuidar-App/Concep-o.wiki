@@ -1,18 +1,10 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Teste de API – Triagem de Paciente</h1><h2>Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite</h2><h3>Endpoint</h3><pre><code class="language-http">POST /api/triagem
-</code></pre>
+## Informações Gerais
 
-<h3>Partições de Equivalência – Campo Idade</h3>
+Responsável: Guilherme
 
-Índice | Partição | Descrição | Resultado Esperado
--- | -- | -- | --
-P1 | Idade inválida | Idade negativa ou valor textual | Erro de validação
-P2 | Limite inferior válido | Idade igual a 0 | Processado com sucesso
-P3 | Idade válida | Idades entre 1 e 120 anos | Processado com sucesso
-P4 | Idade inválida | Idade acima de 120 anos | Erro de validação
+Módulo: Triagem
 
-</html># Teste de API – Triagem de Paciente
+História de Usuário: HU-012 – Persona Clara
 
 ## Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite
 
