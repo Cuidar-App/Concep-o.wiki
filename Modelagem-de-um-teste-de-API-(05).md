@@ -1,3 +1,8 @@
+## Integrante Responsável
+
+- Nome: Rômulo
+- Quantidade de Testes: 2
+
 # Teste de API – Avaliação de Atendimento
 
 ## Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite
