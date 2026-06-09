@@ -1,3 +1,8 @@
+## Integrante Responsável
+
+- Nome: Ricardo
+- Quantidade de Testes: 2
+
 # Teste de API – Internação e Leitos
 
 ## Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite
