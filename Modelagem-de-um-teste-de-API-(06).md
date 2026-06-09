@@ -1,3 +1,8 @@
+## Integrante Responsável
+
+- Nome: Wemerson
+- Quantidade de Testes: 2
+
 # Teste de API – Avaliação de Atendimento
 
 ## Modelagem de Teste de API – Análise do Valor Limite
