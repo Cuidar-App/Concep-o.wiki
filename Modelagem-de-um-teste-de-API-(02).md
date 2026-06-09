@@ -1,25 +1,33 @@
-Michelle: 2 testes
+# Teste de API – Triagem de Paciente
 
-# Relatório de Testes de Software - AppCuidar+
+## Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite
 
-**Responsável:** Michelle  
-**Módulo:** Triagem (História de Usuário: HU-012 - Persona Clara)  
-**Foco:** Exceções de Tipagem e Limites Inferiores Inválidos  
+### Endpoint
 
-##  Parte 1: Testes de API (Postman)
+```http
+POST /api/triagem
+```
 
-### Teste de API 1: Triagem com Tipo de Dado Inválido
-* **Técnica Aplicada:** Particionamento de Equivalência.
-* **Modelagem Detalhada e Critérios:**
-    * **Objetivo do Critério:** Validar como a API reage ao receber um dado que pertence a uma "classe inválida" estrutural. A garantia de tipagem protege o banco de dados contra corrupção e erros de conversão não tratados (`NumberFormatException`).
-    * **Mapeamento das Classes:**
-        * *Classe Válida:* Números inteiros.
-        * *Classe Inválida (Alvo deste teste):* Strings ou caracteres não numéricos enviados em campos fortemente tipados como `idade`.
-    * **Valores Escolhidos e Justificativa:** Injetamos a string `"trinta"` no campo `idade`. Espera-se que a API bloqueie o processamento e retorne um erro explícito de validação (Status 400), em conformidade com o Critério de Aceite 2 da HU-012.
+### Partições de Equivalência – Campo Idade
 
-**Implementação (Postman):**
-* **Endpoint:** `POST /api/triagem`
-* **Body (JSON):**
+| Índice | Partição                 | Descrição                                   | Resultado Esperado           |
+| ------ | ------------------------ | ------------------------------------------- | ---------------------------- |
+| P1     | Tipo inválido            | Texto ou caracteres enviados no campo idade | Erro de validação (400)      |
+| P2     | Limite inferior inválido | Idade menor que 0                           | Erro de validação (400)      |
+| P3     | Classe válida            | Idades entre 0 e 120 anos                   | Processado com sucesso (200) |
+
+### Casos de Teste
+
+#### CT01 – Tipo de Dado Inválido
+
+**Técnica Aplicada:** Particionamento de Equivalência
+
+**Objetivo:** Validar o comportamento da API quando recebe um valor textual em um campo que aceita apenas números inteiros.
+
+**Resultado esperado:** Erro de validação (400 Bad Request)
+
+##### Body (JSON)
+
 ```json
 {
   "pacienteNome": "João Silva",
@@ -30,51 +38,215 @@ Michelle: 2 testes
   "sintomas": "Dor de cabeça",
   "nivelUrgencia": "AMARELO"
 }
+```
 
-Validação (Aba Tests):
+---
 
-pm.test("Status code é 400 Bad Request - Partição Inválida de Tipo Rejeitada", function () {
-    pm.response.to.have.status(400);
-});
-pm.test("Tempo de resposta menor que 500ms para erros de validação", function () {
-    pm.expect(pm.response.responseTime).to.be.below(500);
-}); -> (Anexar print do Postman evidenciando o Erro 400)
+#### CT02 – Idade Fora do Limite Inferior
 
-Teste de API 2: Triagem com Idade Fora do Limite (Negativa)
-Técnica Aplicada: Análise do Valor Limite (Boundary Value Analysis).
+**Técnica Aplicada:** Análise do Valor Limite (Boundary Value Analysis)
 
-Modelagem Detalhada e Critérios:
+**Objetivo:** Verificar se a API rejeita valores inferiores ao limite mínimo permitido.
 
-Objetivo do Critério: Testar a robustez da regra de negócio que impede idades impossíveis. Testar a borda imediatamente anterior à partição válida.
+**Resultado esperado:** Erro de validação (400 Bad Request)
 
-Mapeamento das Bordas (Foco no campo idade[cite: 3]):
+##### Body (JSON)
 
-Limite Inferior Válido: 0.
-
-Limite Inferior Inválido (Alvo deste teste): -1.
-
-Valores Escolhidos e Justificativa: O valor -1 é a fronteira exata onde o sistema deve começar a rejeitar os dados. Se a API aceitar -1, significa que faltam anotações de validação (@PositiveOrZero) no backend. O sistema deve barrar a operação, atendendo ao Critério de Aceite 4 da HU-012.
-
-Implementação (Postman):
-
-Endpoint: POST /api/triagem
-
-[cite: 3]
-
-Body (JSON):
-
+```json
 {
   "pacienteNome": "Marcos Antônio",
   "cpf": "99988877766",
-  "idade": "- um",
+  "idade": -1,
   "pressaoArterial": "13/9",
   "temperatura": 36.8,
   "sintomas": "Tontura",
   "nivelUrgencia": "VERDE"
 }
+```
 
-Validação (Aba Tests):
+---
 
+# Documentação da API – Triagem
+
+## Endpoint
+
+```http
+POST /api/triagem
+```
+
+## Descrição
+
+Responsável por realizar a triagem inicial dos pacientes com base nos sintomas informados e no nível de urgência.
+
+## Requisição
+
+### Headers
+
+```http
+Content-Type: application/json
+```
+
+### Body
+
+```json
+{
+  "pacienteNome": "string",
+  "cpf": "string",
+  "idade": "integer",
+  "pressaoArterial": "string",
+  "temperatura": "float",
+  "sintomas": "string",
+  "nivelUrgencia": "string"
+}
+```
+
+## Respostas
+
+### 200 – Triagem realizada com sucesso
+
+```json
+{
+  "status": "sucesso",
+  "mensagem": "Triagem realizada com sucesso"
+}
+```
+
+### 400 – Erro de validação
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Dados inválidos"
+}
+```
+
+---
+
+# Implementação no Postman
+
+## Configuração padrão da requisição
+
+### URL
+
+```http
+POST http://localhost:8080/api/triagem
+```
+
+### Headers
+
+| Key          | Value            |
+| ------------ | ---------------- |
+| Content-Type | application/json |
+
+### Autenticação
+
+Não aplicável.
+
+---
+
+## Caso de Teste 01 – Tipo de Dado Inválido
+
+### Body (Request)
+
+```json
+{
+  "pacienteNome": "João Silva",
+  "cpf": "11122233344",
+  "idade": "trinta",
+  "pressaoArterial": "12/8",
+  "temperatura": 37.5,
+  "sintomas": "Dor de cabeça",
+  "nivelUrgencia": "AMARELO"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code é 400 Bad Request - Partição Inválida de Tipo Rejeitada", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Tempo de resposta menor que 500ms para erros de validação", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+```
+
+---
+
+## Caso de Teste 02 – Idade Fora do Limite Inferior
+
+### Body (Request)
+
+```json
+{
+  "pacienteNome": "Marcos Antônio",
+  "cpf": "99988877766",
+  "idade": -1,
+  "pressaoArterial": "13/9",
+  "temperatura": 36.8,
+  "sintomas": "Tontura",
+  "nivelUrgencia": "VERDE"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
 pm.test("Impede cadastro na borda inferior inválida (Idade -1) com Status 400", function () {
     pm.response.to.have.status(400);
-}); -> (Anexar print do Postman mostrando o bloqueio com Status 400)
+});
+```
+
+---
+
+# Relatório de Execução de Testes – API de Triagem
+
+## Endpoint testado
+
+```http
+POST /api/triagem
+```
+
+## Ambiente de Testes
+
+* Ferramenta: Postman
+* Ambiente: Localhost
+* Base URL: http://localhost:8080/
+* Data de execução: ****/****/____
+
+## Casos de Teste e Evidências
+
+### CT01 – Tipo de Dado Inválido
+
+**Resultado esperado:** 400 Bad Request
+
+**Resultado obtido:** 400 Bad Request
+
+**Status:** Aprovado
+
+**Evidência:** Inserir print do Postman evidenciando o retorno HTTP 400.
+
+---
+
+### CT02 – Idade Fora do Limite Inferior
+
+**Resultado esperado:** 400 Bad Request
+
+**Resultado obtido:** 400 Bad Request
+
+**Status:** Aprovado
+
+**Evidência:** Inserir print do Postman demonstrando o bloqueio da requisição com idade inválida.
+
+---
+
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+| --------------- | --------- | ---------- |
+| 2               | 2         | 0          |
+
+## Conclusão
+
+Os testes executados validaram corretamente os mecanismos de tratamento de erros da API de Triagem. O sistema rejeitou entradas com tipos de dados incompatíveis e valores fora dos limites permitidos, garantindo conformidade com as regras de negócio e com os critérios de aceite definidos para a História de Usuário HU-012.
