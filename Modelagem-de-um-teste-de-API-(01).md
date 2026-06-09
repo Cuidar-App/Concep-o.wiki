@@ -1,10 +1,7 @@
-## Informações Gerais
+## Integrante Responsável
 
-Responsável: Guilherme
-
-Módulo: Triagem
-
-História de Usuário: HU-012 – Persona Clara
+- Nome: Guilherme
+- Quantidade de Testes: 2
 
 ## Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite
 
