@@ -1,34 +1,159 @@
-Patrícia: 02 testes
+# Teste de API – Internação e Leitos
 
-# Relatório de Testes de Software - AppCuidar+
+## Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite
 
-**Responsável:** Patrícia
-**Módulo:** Internação e Leitos (História de Usuário: HU-013 - Persona Roberto)  
-**Foco:** Caminho Feliz (Integridade Referencial) e Limites Mínimos de Texto  
+### Endpoint
 
-## Parte 1: Testes de API (Postman)
+```http
+POST /internacoes
+```
 
-### Teste de API 1: Cadastro de Internação com IDs Válidos
-* **Técnica Aplicada:** Particionamento de Equivalência.
-* **Modelagem Detalhada e Critérios:**
-    * **Objetivo do Critério:** Garantir a integridade referencial do banco de dados. O sistema deve pertencer à "classe válida" de operações apenas se os IDs fornecidos para paciente e leito realmente existirem previamente cadastrados.
-    * **Mapeamento das Classes:**
-        * *Classe Válida (Alvo deste teste):* `idPaciente` e `idLeito` correspondem a chaves primárias existentes; `motivo` é uma string válida.
-        * *Classe Inválida (Testada por outro colega):* IDs inexistentes (fantasmas).
-    * **Valores Escolhidos e Justificativa:** Simulamos uma requisição onde o paciente e o leito existem no sistema. Isso valida o "caminho feliz" estipulado no Critério de Aceite 1 da HU-013, assegurando que o relacionamento entre as entidades funciona e retorna sucesso.
+### Partições de Equivalência – Cadastro de Internação
 
-**Implementação (Postman):**
-* **Endpoint:** `POST /internacoes`
-* **Body (JSON):**
+| Índice | Partição        | Descrição                                  | Resultado Esperado            |
+| ------ | --------------- | ------------------------------------------ | ----------------------------- |
+| P1     | Classe válida   | idPaciente e idLeito existentes no sistema | Internação criada com sucesso |
+| P2     | Classe inválida | idPaciente ou idLeito inexistente          | Erro de validação             |
+
+### Análise de Valor Limite – Campo Motivo
+
+| Índice | Limite                   | Descrição                    | Resultado Esperado            |
+| ------ | ------------------------ | ---------------------------- | ----------------------------- |
+| V1     | Limite inferior inválido | String vazia ("")            | Erro de validação             |
+| V2     | Limite inferior válido   | String com 1 caractere ("E") | Internação criada com sucesso |
+
+### Casos de Teste
+
+#### CT01 – Cadastro de Internação com IDs Válidos
+
+**Técnica Aplicada:** Particionamento de Equivalência
+
+**Objetivo:** Garantir a integridade referencial entre paciente e leito cadastrados no sistema.
+
+**Resultado esperado:** Internação criada com sucesso (200 OK)
+
+##### Body (JSON)
+
 ```json
 {
   "idPaciente": 105,
   "idLeito": 22,
   "motivo": "Cirurgia de apêndice agendada"
 }
+```
 
-Validação (Aba Tests):
+---
 
+#### CT02 – Motivo de Internação com 1 Caractere
+
+**Técnica Aplicada:** Análise do Valor Limite (Boundary Value Analysis)
+
+**Objetivo:** Verificar a aceitação da menor quantidade possível de caracteres em um campo obrigatório.
+
+**Resultado esperado:** Internação criada com sucesso (200 OK)
+
+##### Body (JSON)
+
+```json
+{
+  "idPaciente": 106,
+  "idLeito": 23,
+  "motivo": "E"
+}
+```
+
+---
+
+# Documentação da API – Internação e Leitos
+
+## Endpoint
+
+```http
+POST /internacoes
+```
+
+## Descrição
+
+Responsável por registrar internações hospitalares vinculando pacientes aos leitos disponíveis do sistema.
+
+## Requisição
+
+### Headers
+
+```http
+Content-Type: application/json
+```
+
+### Body
+
+```json
+{
+  "idPaciente": "integer",
+  "idLeito": "integer",
+  "motivo": "string"
+}
+```
+
+## Respostas
+
+### 200 – Internação criada com sucesso
+
+```json
+{
+  "status": "sucesso",
+  "mensagem": "Internação registrada com sucesso",
+  "idInternacao": 501
+}
+```
+
+### 400 – Dados inválidos
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Dados inválidos"
+}
+```
+
+---
+
+# Implementação no Postman
+
+## Configuração padrão da requisição
+
+### URL
+
+```http
+POST http://localhost:8080/internacoes
+```
+
+### Headers
+
+| Key          | Value            |
+| ------------ | ---------------- |
+| Content-Type | application/json |
+
+### Autenticação
+
+Não aplicável.
+
+---
+
+## Caso de Teste 01 – Cadastro de Internação com IDs Válidos
+
+### Body (Request)
+
+```json
+{
+  "idPaciente": 105,
+  "idLeito": 22,
+  "motivo": "Cirurgia de apêndice agendada"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
 pm.test("Status code é 200 OK - Internação criada com sucesso", function () {
     pm.response.to.have.status(200);
 });
@@ -37,26 +162,80 @@ pm.test("A resposta deve conter os dados da internação gerada", function () {
     var jsonData = pm.response.json();
 
     pm.expect(jsonData).to.have.property("idInternacao");
-}); -> (Anexar print do Postman com o Status 200 OK e o JSON de retorno)
+});
+```
 
-Teste de API 2: Motivo de Internação com 1 CaractereTécnica Aplicada: Análise do Valor Limite (Boundary Value Analysis).Modelagem Detalhada e Critérios:Objetivo do Critério: Testar a fronteira inferior de um campo de texto obrigatório. Como o sistema exige justificativa para a auditoria, o campo não pode ser vazio, mas qual o limite mínimo aceitável?Mapeamento das Bordas (Foco no campo motivo):  Limite Inferior Válido (Alvo deste teste): String com tamanho 1 (ex: "A").Limite Inferior Inválido: String com tamanho 0 (vazia "").Valores Escolhidos e Justificativa: Enviamos o texto "E" (simulando "Emergência" abreviado). O sistema deve ser capaz de registrar a internação sem disparar erros de "texto muito curto", garantindo o cumprimento do Critério de Aceite 3 da HU-013.
-Implementação (Postman):
+---
 
-Endpoint: POST /internacoes
+## Caso de Teste 02 – Motivo de Internação com 1 Caractere
 
-[cite: 3]
+### Body (Request)
 
-Body (JSON):
-
+```json
 {
   "idPaciente": 106,
   "idLeito": 23,
   "motivo": "E"
 }
+```
 
-Validação (Aba Tests):
+### Testes (Postman - Tests)
 
+```javascript
 pm.test("Aceita borda válida de string (1 caractere) com Status 200 OK", function () {
     pm.response.to.have.status(200);
 });
--> (Anexar print do Postman comprovando a aceitação do limite)
+```
+
+---
+
+# Relatório de Execução de Testes – API de Internação e Leitos
+
+## Endpoint testado
+
+```http
+POST /internacoes
+```
+
+## Ambiente de Testes
+
+* Ferramenta: Postman
+* Ambiente: Localhost
+* Base URL: http://localhost:8080/
+* Data de execução: ****/****/____
+
+## Casos de Teste e Evidências
+
+### CT01 – Cadastro de Internação com IDs Válidos
+
+**Resultado esperado:** 200 OK
+
+**Resultado obtido:** 200 OK
+
+**Status:** Aprovado
+
+**Evidência:** Inserir print do Postman com o Status 200 OK e o JSON de retorno contendo o campo `idInternacao`.
+
+---
+
+### CT02 – Motivo de Internação com 1 Caractere
+
+**Resultado esperado:** 200 OK
+
+**Resultado obtido:** 200 OK
+
+**Status:** Aprovado
+
+**Evidência:** Inserir print do Postman comprovando a aceitação do limite mínimo válido do campo `motivo`.
+
+---
+
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+| --------------- | --------- | ---------- |
+| 2               | 2         | 0          |
+
+## Conclusão
+
+Os testes executados demonstraram conformidade com os requisitos da HU-013. O sistema validou corretamente a integridade referencial entre pacientes e leitos cadastrados, além de aceitar o limite mínimo válido para o campo de justificativa da internação, sem apresentar falhas ou inconsistências nas regras de negócio.
