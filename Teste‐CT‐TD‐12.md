@@ -31,6 +31,6 @@ Passo | Ação do Usuário | Resultado Esperado
 <strong data-start="7752" data-end="7765">Entradas:</strong> Dor Forte, Conforto, Limpeza e Desconhecido.
 </li>
 <li data-start="7811" data-end="7902" data-is-last-node="">
-</li></ul><!--EndFragment-->
+<strong data-start="7813" data-end="7838">Resultados Esperados:</strong> Aplicação integral das Regras 1, 2, 3 e 4 da matriz de decisão.</li></ul><!--EndFragment-->
 </body>
 </html>
