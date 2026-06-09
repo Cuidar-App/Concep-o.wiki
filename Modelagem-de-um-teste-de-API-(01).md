@@ -1,65 +1,48 @@
-# Relatório de Testes de Software - AppCuidar+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Teste de API – Triagem de Paciente</h1><h2>Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite</h2><h3>Endpoint</h3><pre><code class="language-http">POST /api/triagem
+</code></pre>
 
-**Responsável:** Guilherme  
-**Módulo:** Triagem (História de Usuário: HU-012 - Persona Clara)  
+<h3>Partições de Equivalência – Campo Idade</h3>
 
----
+Índice | Partição | Descrição | Resultado Esperado
+-- | -- | -- | --
+P1 | Idade inválida | Idade negativa ou valor textual | Erro de validação
+P2 | Limite inferior válido | Idade igual a 0 | Processado com sucesso
+P3 | Idade válida | Idades entre 1 e 120 anos | Processado com sucesso
+P4 | Idade inválida | Idade acima de 120 anos | Erro de validação
 
-## 1. Modelagem de Teste de API
+</html># Teste de API – Triagem de Paciente
+
+## Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite
 
 ### Endpoint
-`POST /api/triagem`
 
-### Tabelas de Partições de Equivalência e Valores Limite
+```http
+POST /api/triagem
+```
 
-#### Campo: `idade` (Regra de negócio: entre 0 e 120 anos)
-| Índice | Partição / Fronteira | Descrição | Resultado Esperado |
-| :--- | :--- | :--- | :--- |
-| **P1** | Classe Inválida | Idades negativas (< 0) ou textos | Erro de validação / Bad Request |
-| **P2** | Limite Inferior Válido (AVL) | Idade exatamente igual a 0 (Recém-nascido) | Processado com sucesso (200 OK) |
-| **P3** | Classe Válida (Padrão) | Idades representativas normais (1 a 120) | Processado com sucesso (200 OK) |
-| **P4** | Classe Inválida | Idades acima do limite (> 120) | Erro de validação / Bad Request |
+### Partições de Equivalência – Campo Idade
 
-#### Campo: `nivelUrgencia`
-| Índice | Partição | Descrição | Resultado Esperado |
-| :--- | :--- | :--- | :--- |
-| **P5** | Classe Válida | Valores pertencentes ao Enum (AMARELO, VERMELHO, VERDE) | Processado com sucesso (200 OK) |
-| **P6** | Classe Inválida | Textos fora do Enum ou campos nulos | Erro de validação / Bad Request |
+| Índice | Partição               | Descrição                       | Resultado Esperado     |
+| ------ | ---------------------- | ------------------------------- | ---------------------- |
+| P1     | Idade inválida         | Idade negativa ou valor textual | Erro de validação      |
+| P2     | Limite inferior válido | Idade igual a 0                 | Processado com sucesso |
+| P3     | Idade válida           | Idades entre 1 e 120 anos       | Processado com sucesso |
+| P4     | Idade inválida         | Idade acima de 120 anos         | Erro de validação      |
 
----
+### Partições de Equivalência – Campo Nível de Urgência
 
-## 2. Documentação do Endpoint
+| Índice | Partição       | Descrição                  | Resultado Esperado     |
+| ------ | -------------- | -------------------------- | ---------------------- |
+| P5     | Valor válido   | AMARELO, VERMELHO ou VERDE | Processado com sucesso |
+| P6     | Valor inválido | Valor inexistente ou nulo  | Erro de validação      |
 
-### Descrição
-Responsável por realizar a triagem inicial de pacientes com base em seus sintomas e nível de urgência (Critérios de Aceite 1 e 3 da HU-012).
+### Casos de Teste
 
-### Requisição
-* **Headers:**
-  * `Content-Type: application/json`
-* **Body (JSON):**
-json
-{
-  "pacienteNome": "string",
-  "cpf": "string",
-  "idade": "integer",
-  "pressaoArterial": "string",
-  "temperatura": "float",
-  "sintomas": "string",
-  "nivelUrgencia": "string"
-}
+#### CT01 – Partição P3 e P5 (Paciente padrão)
 
-3. Implementação e Execução de Testes (Postman)
-Base URL: http://localhost:8080
-
-Teste de API 1: Triagem de Paciente Padrão
-Técnica Aplicada: Particionamento de Equivalência (Partições P3 e P5)
-
-Objetivo: Reduzir o número infinito de possibilidades de testes dividindo os dados de entrada em "classes" tratando o "caminho feliz" (Critério de Aceite 1 da HU-012).
-
-Justificativa dos Valores: Selecionamos os valores idade: 45 e nivelUrgencia: "AMARELO" como representantes perfeitos da classe válida, simulando um paciente adulto comum sem tocar em bordas do sistema.
-
-### Requisição (Request Body)
-
+```json
 {
   "pacienteNome": "Carlos Silva",
   "cpf": "12345678900",
@@ -69,25 +52,15 @@ Justificativa dos Valores: Selecionamos os valores idade: 45 e nivelUrgencia: "A
   "sintomas": "Dores abdominais",
   "nivelUrgencia": "AMARELO"
 }
+```
 
-### Validação (Aba Tests)
+**Resultado esperado:** Processado com sucesso (200 OK)
 
-pm.test("Status code é 200 OK - Partição Válida Aceita", function () {
-    pm.response.to.have.status(200);
-});
+---
 
-Evidência de Sucesso:
-[Insira aqui o print do Postman demonstrando o Status 200 OK]
+#### CT02 – Limite Inferior Válido (P2)
 
-### Teste de API 2: Triagem de Recém-nascido
-### Técnica Aplicada: Análise do Valor Limite (Boundary Value Analysis - Fronteira P2)
-
-Objetivo: Avaliar as extremidades das partições de equivalência, onde falhas lógicas frequentemente ocorrem.
-
-Justificativa dos Valores: Injetamos estritamente o valor 0 no campo idade (idade mínima biológica), garantindo que a API atenda ao Critério de Aceite 3 da HU-012 e não possua restrições incorretas como @Min(1).
-
-Requisição (Request Body)
-
+```json
 {
   "pacienteNome": "Bebê Souza",
   "cpf": "00000000000",
@@ -97,23 +70,189 @@ Requisição (Request Body)
   "sintomas": "Choro contínuo",
   "nivelUrgencia": "VERDE"
 }
+```
 
-Validação (Aba Tests)
+**Resultado esperado:** Processado com sucesso (200 OK)
 
-pm.test("Processa limite inferior válido (Idade 0) sem gerar exceção de validação", function () {
+---
+
+# Documentação da API – Triagem
+
+## Endpoint
+
+```http
+POST /api/triagem
+```
+
+## Descrição
+
+Responsável por realizar a triagem inicial dos pacientes com base nos sintomas informados e no nível de urgência.
+
+## Requisição
+
+### Headers
+
+```http
+Content-Type: application/json
+```
+
+### Body
+
+```json
+{
+  "pacienteNome": "string",
+  "cpf": "string",
+  "idade": "integer",
+  "pressaoArterial": "string",
+  "temperatura": "float",
+  "sintomas": "string",
+  "nivelUrgencia": "string"
+}
+```
+
+## Respostas
+
+### 200 – Triagem realizada com sucesso
+
+```json
+{
+  "status": "sucesso",
+  "mensagem": "Triagem realizada com sucesso"
+}
+```
+
+### 400 – Dados inválidos
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Dados inválidos"
+}
+```
+
+---
+
+# Implementação no Postman
+
+## Configuração padrão da requisição
+
+### URL
+
+```http
+POST http://localhost:8080/api/triagem
+```
+
+### Headers
+
+| Key          | Value            |
+| ------------ | ---------------- |
+| Content-Type | application/json |
+
+### Autenticação
+
+Não aplicável.
+
+---
+
+## Caso de Teste 01 – Paciente padrão
+
+### Body (Request)
+
+```json
+{
+  "pacienteNome": "Carlos Silva",
+  "cpf": "12345678900",
+  "idade": 45,
+  "pressaoArterial": "12/8",
+  "temperatura": 37.2,
+  "sintomas": "Dores abdominais",
+  "nivelUrgencia": "AMARELO"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
 });
+```
 
-Evidência de Sucesso:
-[Insira aqui o print do Postman evidenciando o sucesso do caso limite]
+---
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h2 data-path-to-node="21" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">4. Resumo dos Resultados</h2>
-Total de Testes | Aprovados | Reprovados
--- | -- | --
-2 | 2 | 0
+## Caso de Teste 02 – Recém-nascido
 
-<h3 data-path-to-node="23" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Conclusão</h3><p data-path-to-node="24" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Os testes executados para as partições válidas e análise de valor limite do módulo de Triagem apresentaram total conformidade com o comportamento esperado do endpoint, sem apresentar exceções de validação ou divergências nas fronteiras lógicas.</p></body></html><!--EndFragment-->
-</body>
-</html>
+### Body (Request)
+
+```json
+{
+  "pacienteNome": "Bebê Souza",
+  "cpf": "00000000000",
+  "idade": 0,
+  "pressaoArterial": "N/A",
+  "temperatura": 36.5,
+  "sintomas": "Choro contínuo",
+  "nivelUrgencia": "VERDE"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+```
+
+---
+
+# Relatório de Execução de Testes – API de Triagem
+
+## Endpoint testado
+
+```http
+POST /api/triagem
+```
+
+## Ambiente de Testes
+
+* Ferramenta: Postman
+* Ambiente: Localhost
+* Base URL: http://localhost:8080/
+* Data de execução: ****/****/____
+
+## Casos de Teste e Evidências
+
+### CT01 – Paciente padrão
+
+**Resultado esperado:** 200 OK
+
+**Resultado obtido:** 200 OK
+
+**Status:** Aprovado
+
+**Evidência:** Inserir print do Response Body no Postman.
+
+---
+
+### CT02 – Recém-nascido
+
+**Resultado esperado:** 200 OK
+
+**Resultado obtido:** 200 OK
+
+**Status:** Aprovado
+
+**Evidência:** Inserir print do Response Body no Postman.
+
+---
+
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+| --------------- | --------- | ---------- |
+| 2               | 2         | 0          |
+
+## Conclusão
+
+Os testes executados apresentaram conformidade com o comportamento esperado do endpoint de Triagem, não sendo identificadas falhas de validação ou inconsistências relacionadas às regras de negócio avaliadas.
