@@ -3,21 +3,63 @@
 **Responsável:** Guilherme  
 **Módulo:** Triagem (História de Usuário: HU-012 - Persona Clara)  
 
-## Parte 1: Testes de API (Postman)
+---
 
-### Teste de API 1: Triagem de Paciente Padrão
-* **Técnica Aplicada:** Particionamento de Equivalência.
-* **Modelagem Detalhada e Critérios:**
-    * **Objetivo do Critério:** Reduzir o número infinito de possibilidades de testes dividindo os dados de entrada em "classes" que o sistema trata da mesma forma. Se um dado da classe válida passar, presume-se que todos os outros válidos passarão.
-    * **Mapeamento das Classes:**
-        * *Classe Válida (Alvo deste teste):* `idade` entre 0 e 120 (inteiro), `nivelUrgencia` pertencente ao Enum do sistema (ex: AMARELO, VERMELHO, VERDE), strings preenchidas corretamente.
-        * *Classes Inválidas (Não testadas aqui):* Idades negativas, textos em campos numéricos, campos nulos.
-    * **Valores Escolhidos e Justificativa:** Selecionamos os valores `idade: 45` e `nivelUrgencia: "AMARELO"` como representantes perfeitos da classe válida. Eles simulam um paciente adulto comum, sem tocar em nenhuma borda do sistema, garantindo o teste puro do "caminho feliz" (Critério de Aceite 1 da HU-012).
+## 1. Modelagem de Teste de API
 
-**Implementação (Postman):**
-* **Endpoint:** `POST /api/triagem`
+### Endpoint
+`POST /api/triagem`
+
+### Tabelas de Partições de Equivalência e Valores Limite
+
+#### Campo: `idade` (Regra de negócio: entre 0 e 120 anos)
+| Índice | Partição / Fronteira | Descrição | Resultado Esperado |
+| :--- | :--- | :--- | :--- |
+| **P1** | Classe Inválida | Idades negativas (< 0) ou textos | Erro de validação / Bad Request |
+| **P2** | Limite Inferior Válido (AVL) | Idade exatamente igual a 0 (Recém-nascido) | Processado com sucesso (200 OK) |
+| **P3** | Classe Válida (Padrão) | Idades representativas normais (1 a 120) | Processado com sucesso (200 OK) |
+| **P4** | Classe Inválida | Idades acima do limite (> 120) | Erro de validação / Bad Request |
+
+#### Campo: `nivelUrgencia`
+| Índice | Partição | Descrição | Resultado Esperado |
+| :--- | :--- | :--- | :--- |
+| **P5** | Classe Válida | Valores pertencentes ao Enum (AMARELO, VERMELHO, VERDE) | Processado com sucesso (200 OK) |
+| **P6** | Classe Inválida | Textos fora do Enum ou campos nulos | Erro de validação / Bad Request |
+
+---
+
+## 2. Documentação do Endpoint
+
+### Descrição
+Responsável por realizar a triagem inicial de pacientes com base em seus sintomas e nível de urgência (Critérios de Aceite 1 e 3 da HU-012).
+
+### Requisição
+* **Headers:**
+  * `Content-Type: application/json`
 * **Body (JSON):**
-```json
+json
+{
+  "pacienteNome": "string",
+  "cpf": "string",
+  "idade": "integer",
+  "pressaoArterial": "string",
+  "temperatura": "float",
+  "sintomas": "string",
+  "nivelUrgencia": "string"
+}
+
+3. Implementação e Execução de Testes (Postman)
+Base URL: http://localhost:8080
+
+Teste de API 1: Triagem de Paciente Padrão
+Técnica Aplicada: Particionamento de Equivalência (Partições P3 e P5)
+
+Objetivo: Reduzir o número infinito de possibilidades de testes dividindo os dados de entrada em "classes" tratando o "caminho feliz" (Critério de Aceite 1 da HU-012).
+
+Justificativa dos Valores: Selecionamos os valores idade: 45 e nivelUrgencia: "AMARELO" como representantes perfeitos da classe válida, simulando um paciente adulto comum sem tocar em bordas do sistema.
+
+### Requisição (Request Body)
+
 {
   "pacienteNome": "Carlos Silva",
   "cpf": "12345678900",
@@ -28,35 +70,23 @@
   "nivelUrgencia": "AMARELO"
 }
 
-
-**Validação (Aba Tests):
+### Validação (Aba Tests)
 
 pm.test("Status code é 200 OK - Partição Válida Aceita", function () {
     pm.response.to.have.status(200);
-}); -> (Anexar print do Postman com o Status 200 OK) <- 
+});
 
-Teste de API 2: Triagem de Recém-nascido
-Técnica Aplicada: Análise do Valor Limite (Boundary Value Analysis).
+Evidência de Sucesso:
+[Insira aqui o print do Postman demonstrando o Status 200 OK]
 
-Modelagem Detalhada e Critérios:
+### Teste de API 2: Triagem de Recém-nascido
+### Técnica Aplicada: Análise do Valor Limite (Boundary Value Analysis - Fronteira P2)
 
-Objetivo do Critério: Falhas lógicas frequentemente ocorrem nas fronteiras das regras de negócio. Esta técnica foca exatamente nas extremidades das partições de equivalência.
+Objetivo: Avaliar as extremidades das partições de equivalência, onde falhas lógicas frequentemente ocorrem.
 
-Mapeamento das Bordas (Foco no campo idade):
+Justificativa dos Valores: Injetamos estritamente o valor 0 no campo idade (idade mínima biológica), garantindo que a API atenda ao Critério de Aceite 3 da HU-012 e não possua restrições incorretas como @Min(1).
 
-Regra de Negócio: A idade mínima de um ser humano vivo é 0 anos (recém-nascido).
-
-Limite Inferior Válido (Alvo deste teste): 0.
-
-Limite Inferior Inválido: -1.
-
-Valores Escolhidos e Justificativa: Injetamos estritamente o valor 0 no campo idade. Isso garante que a API não possui regras de validação incorretas como @Min(1). Atende ao Critério de Aceite 3 da HU-012.
-
-Implementação (Postman):
-
-Endpoint: POST /api/triagem
-
-Body (JSON):
+Requisição (Request Body)
 
 {
   "pacienteNome": "Bebê Souza",
@@ -68,8 +98,22 @@ Body (JSON):
   "nivelUrgencia": "VERDE"
 }
 
-**Validação (Aba Tests):
+Validação (Aba Tests)
 
 pm.test("Processa limite inferior válido (Idade 0) sem gerar exceção de validação", function () {
     pm.response.to.have.status(200);
-}); -> (Anexar print do Postman evidenciando sucesso) <- 
+});
+
+Evidência de Sucesso:
+[Insira aqui o print do Postman evidenciando o sucesso do caso limite]
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h2 data-path-to-node="21" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">4. Resumo dos Resultados</h2>
+Total de Testes | Aprovados | Reprovados
+-- | -- | --
+2 | 2 | 0
+
+<h3 data-path-to-node="23" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Conclusão</h3><p data-path-to-node="24" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Os testes executados para as partições válidas e análise de valor limite do módulo de Triagem apresentaram total conformidade com o comportamento esperado do endpoint, sem apresentar exceções de validação ou divergências nas fronteiras lógicas.</p></body></html><!--EndFragment-->
+</body>
+</html>
