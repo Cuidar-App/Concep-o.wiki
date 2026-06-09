@@ -1,3 +1,8 @@
+## Integrante Responsável
+
+- Nome: Michelle
+- Quantidade de Testes: 2
+
 # Teste de API – Triagem de Paciente
 
 ## Modelagem de Teste de API – Particionamento de Equivalência e Análise de Valor Limite
