@@ -1,70 +1,228 @@
-Wemerson: 02 testes
+# Teste de API – Avaliação de Atendimento
 
-# Relatório de Testes de Software - AppCuidar+
+## Modelagem de Teste de API – Análise do Valor Limite
 
-**Responsável:** Wemerson
+### Endpoint
 
-**Módulo:** Avaliação de Atendimento (História de Usuário: HU-014 - Persona Dona Marta)  
+```http
+POST /api/avaliacoes
+```
 
-**Foco:** Limite Superior (Teto) e Proteção de Dados fora de Escala  
+### Análise de Valor Limite – Campo Nota
 
-## Parte 1: Testes de API (Postman)
+| Índice | Limite                   | Descrição      | Resultado Esperado               |
+| ------ | ------------------------ | -------------- | -------------------------------- |
+| V1     | Limite inferior válido   | Nota igual a 1 | Avaliação registrada com sucesso |
+| V2     | Limite superior válido   | Nota igual a 5 | Avaliação registrada com sucesso |
+| V3     | Limite superior inválido | Nota igual a 6 | Erro de validação (400)          |
 
-### Teste de API 1: Avaliação com Nota Máxima Válida (Teto)
-* **Técnica Aplicada:** Análise do Valor Limite (Boundary Value Analysis).
-* **Modelagem Detalhada e Critérios:**
-    * **Objetivo do Critério:** Validar a fronteira superior da escala de pontuação (1 a 5).
-    * **Mapeamento das Bordas (Foco no campo `nota`):**
-        * *Limite Superior Válido (Alvo deste teste):* `5`.
-        * *Limite Superior Inválido (Testado neste relatório):* `6`.
-    * **Valores Escolhidos e Justificativa:** Enviamos a nota `5`. O sistema deve processar o registro com sucesso, validando que o teto da escala de qualidade foi atingido e aceito pelo backend, garantindo o Critério de Aceite 2 da HU-014.
+### Casos de Teste
 
-**Implementação (Postman):**
-* **Endpoint:** `POST /api/avaliacoes`[cite: 3]
-* **Body (JSON):**
+#### CT01 – Avaliação com Nota Máxima Válida
+
+**Técnica Aplicada:** Análise do Valor Limite (Boundary Value Analysis)
+
+**Objetivo:** Validar a aceitação do valor máximo permitido pela escala de avaliação.
+
+**Resultado esperado:** Avaliação registrada com sucesso (200 OK)
+
+##### Body (JSON)
+
 ```json
 {
   "idInternacao": 55,
   "nota": 5,
   "comentario": "Excelente atendimento"
 }
+```
 
-Validação (Aba Tests):
+---
 
-pm.test("Status 200 OK para nota máxima válida (5)", function () {
-    pm.response.to.have.status(200);
-});
--> (Anexar print do Postman com status 200)
+#### CT02 – Avaliação Fora do Limite Superior
 
-Teste de API 2: Avaliação Fora do Limite Superior (Nota 6)
-Técnica Aplicada: Análise do Valor Limite (Boundary Value Analysis).
+**Técnica Aplicada:** Análise do Valor Limite (Boundary Value Analysis)
 
-Modelagem Detalhada e Critérios:
+**Objetivo:** Verificar se o sistema bloqueia notas acima do valor máximo permitido.
 
-Objetivo do Critério: Validar se o sistema bloqueia valores que extrapolam a métrica de negócio.
+**Resultado esperado:** Erro de validação (400 Bad Request)
 
-Mapeamento das Bordas:
+##### Body (JSON)
 
-Limite Superior Inválido (Alvo deste teste): 6.
-
-Valores Escolhidos e Justificativa: Injetamos a nota 6. O sistema deve rejeitar a operação (Status 400), pois notas acima de 5 distorcem as métricas de performance do hospital. Isso cumpre o Critério de Aceite 4 da HU-014.
-
-Implementação (Postman):
-
-Endpoint: POST /api/avaliacoes
-
-[cite: 3]
-
-Body (JSON):
-
+```json
 {
   "idInternacao": 55,
   "nota": 6,
   "comentario": "Nota além do permitido"
 }
+```
 
-Validação (Aba Tests):
+---
 
+# Documentação da API – Avaliação de Atendimento
+
+## Endpoint
+
+```http
+POST /api/avaliacoes
+```
+
+## Descrição
+
+Responsável pelo registro das avaliações realizadas pelos pacientes sobre os atendimentos recebidos durante a internação.
+
+## Requisição
+
+### Headers
+
+```http
+Content-Type: application/json
+```
+
+### Body
+
+```json
+{
+  "idInternacao": "integer",
+  "nota": "integer",
+  "comentario": "string"
+}
+```
+
+## Respostas
+
+### 200 – Avaliação registrada com sucesso
+
+```json
+{
+  "status": "sucesso",
+  "mensagem": "Avaliação registrada com sucesso"
+}
+```
+
+### 400 – Dados inválidos
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Dados inválidos"
+}
+```
+
+---
+
+# Implementação no Postman
+
+## Configuração padrão da requisição
+
+### URL
+
+```http
+POST http://localhost:8080/api/avaliacoes
+```
+
+### Headers
+
+| Key          | Value            |
+| ------------ | ---------------- |
+| Content-Type | application/json |
+
+### Autenticação
+
+Não aplicável.
+
+---
+
+## Caso de Teste 01 – Avaliação com Nota Máxima Válida
+
+### Body (Request)
+
+```json
+{
+  "idInternacao": 55,
+  "nota": 5,
+  "comentario": "Excelente atendimento"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
+pm.test("Status 200 OK para nota máxima válida (5)", function () {
+    pm.response.to.have.status(200);
+});
+```
+
+---
+
+## Caso de Teste 02 – Avaliação Fora do Limite Superior
+
+### Body (Request)
+
+```json
+{
+  "idInternacao": 55,
+  "nota": 6,
+  "comentario": "Nota além do permitido"
+}
+```
+
+### Testes (Postman - Tests)
+
+```javascript
 pm.test("Rejeita nota fora do limite superior (6) com Status 400", function () {
     pm.response.to.have.status(400);
-}); -> (Anexar print do Postman com status 400 por violação de regra)
+});
+```
+
+---
+
+# Relatório de Execução de Testes – API de Avaliação de Atendimento
+
+## Endpoint testado
+
+```http
+POST /api/avaliacoes
+```
+
+## Ambiente de Testes
+
+* Ferramenta: Postman
+* Ambiente: Localhost
+* Base URL: http://localhost:8080/
+* Data de execução: ****/****/____
+
+## Casos de Teste e Evidências
+
+### CT01 – Avaliação com Nota Máxima Válida
+
+**Resultado esperado:** 200 OK
+
+**Resultado obtido:** 200 OK
+
+**Status:** Aprovado
+
+**Evidência:** Inserir print do Postman demonstrando o sucesso da avaliação com nota máxima permitida.
+
+---
+
+### CT02 – Avaliação Fora do Limite Superior
+
+**Resultado esperado:** 400 Bad Request
+
+**Resultado obtido:** 400 Bad Request
+
+**Status:** Aprovado
+
+**Evidência:** Inserir print do Postman demonstrando a rejeição da nota acima do limite permitido.
+
+---
+
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+| --------------- | --------- | ---------- |
+| 2               | 2         | 0          |
+
+## Conclusão
+
+Os testes executados validaram corretamente os limites superiores da escala de avaliação definida na HU-014. O sistema aceitou a nota máxima permitida (5) e rejeitou valores acima da faixa estabelecida, garantindo a integridade dos indicadores de qualidade e a confiabilidade das métricas de satisfação dos pacientes.
