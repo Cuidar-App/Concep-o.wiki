@@ -22,7 +22,7 @@ Tela de Triagem de Pacientes.
 ### URL da Aplicação
 
 ```http
-http://localhost:3000/triagem
+http://localhost:8080/triagem
 ```
 
 ---
@@ -63,7 +63,7 @@ Test Teardown    Close Browser
 
 *** Test Cases ***
 CT03 - Validar Bloqueio de Tipagem Invalida no Front-end
-    Open Browser    http://localhost:3000/triagem    chrome
+    Open Browser    http://localhost:8080/triagem    chrome
     Maximize Browser Window
     Wait Until Element Is Visible    id=idade    5s
 
@@ -121,7 +121,7 @@ Test Teardown    Close Browser
 
 *** Test Cases ***
 CT04 - Validar Limite Inferior Invalido (HTML5)
-    Open Browser    http://localhost:3000/triagem    chrome
+    Open Browser    http://localhost:8080/triagem    chrome
     Maximize Browser Window
     Wait Until Element Is Visible    id=idade    5s
 
@@ -151,7 +151,7 @@ Inserir print do arquivo log.html ou report.html demonstrando a rejeição do va
 | Biblioteca | SeleniumLibrary |
 | Navegador | Google Chrome |
 | Ambiente | Localhost |
-| URL Base | http://localhost:3000/triagem |
+| URL Base | http://localhost:8080/triagem |
 
 ---
 
