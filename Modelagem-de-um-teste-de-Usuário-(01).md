@@ -3,13 +3,15 @@
 **Testes de Interface de Usuário (UI) com Robot Framework**
 
 **Teste Automatizado 1:** Cadastro Front-end Válido
+
 **Técnica Aplicada:** Particionamento de Equivalência (Fluxo de UI).
 
-**Modelagem Detalhada e Critérios:**
+### **Modelagem Detalhada e Critérios:**
 
 **Objetivo do Critério:** Validar se a interface gráfica consegue coletar os dados de uma partição válida, formatá-los corretamente e exibir o feedback visual adequado após a resposta do backend.
 
 **Critérios de Interação:** O teste simula a Persona Clara inserindo dados da classe válida. A asserção principal é garantir que o DOM (Document Object Model) seja atualizado com a mensagem de sucesso.
+
 
 ### Código Fonte (Robot):
 
@@ -19,7 +21,7 @@ Test Teardown    Close Browser
 
 ***Test Cases***
 CT01 - Validar Particao de Equivalencia Positiva na Interface
-    Open Browser    http://localhost:3000/triagem    chrome
+    Open Browser    http://localhost:8080/triagem    chrome
     Maximize Browser Window
     Wait Until Element Is Visible    id=pacienteNome    5s
     
@@ -35,8 +37,6 @@ CT01 - Validar Particao de Equivalencia Positiva na Interface
     # Critério de aceite visual
     Wait Until Page Contains    Triagem registrada com sucesso    5s
     Page Should Contain    Triagem registrada com sucesso
-->(Anexar print do report.html ou log.html do Robot)
-
 
 Teste Automatizado 2: Aceitação de Input Limite no Front-end
 Técnica Aplicada: Análise de Valor Limite (Fronteira UI / HTML5).
@@ -45,7 +45,7 @@ Técnica Aplicada: Análise de Valor Limite (Fronteira UI / HTML5).
 
 Objetivo do Critério: O frontend possui suas próprias regras de validação nativas. O objetivo é garantir que a interface gráfica respeite o limite inferior válido estipulado pelo negócio (0) e não bloqueie o fluxo do usuário antes mesmo de chegar na API.
 
-Código Fonte (Robot):
+### Código Fonte (Robot):
 
 ***Settings***
 Library    SeleniumLibrary
@@ -53,7 +53,7 @@ Test Teardown    Close Browser
 
 ***Test Cases***
 CT02 - Validar Limite Inferior Válido no Input do HTML
-    Open Browser    http://localhost:3000/triagem    chrome
+    Open Browser    http://localhost:8080/triagem    chrome
     Maximize Browser Window
     Wait Until Element Is Visible    id=idade    5s
     
@@ -69,7 +69,6 @@ CT02 - Validar Limite Inferior Válido no Input do HTML
     # O navegador não pode bloquear o envio
     Page Should Not Contain    A idade deve ser maior que zero
     Wait Until Page Contains    Triagem registrada com sucesso    5s
--> (Anexar print do log final do Robot Framework)
 
 ### Conclusão dos Testes - Integrante 01 (Módulo de Triagem)
 
