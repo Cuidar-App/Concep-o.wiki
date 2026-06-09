@@ -1,45 +1,129 @@
+# Análise e Controle de Risco de Produto — Cuidar+
+
+> **Sistema:** Cuidar+ — Sistema Integrado de Gestão e Triagem Hospitalar (App + Web)  
+> **Tipo de FMEA:** FMEA de Produto (Software)  
+> **Versão:** 1.0  
+> **Escopo:** Modos de falha inerentes ao produto digital; excluídos aspectos de processo, gestão e operação.
+
+---
+
 ## Tabela FMEA
 
-| Ref. | Função / Critério de Aceite | Modo de Falha do Produto | Efeito da Falha | Causa Potencial | S | O | D | RPN | Ação Recomendada |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| F01 | Renderizar 4 categorias com ícones. | O aplicativo não carrega os ícones visuais nos botões. | Paciente não consegue identificar a opção correta. | Falha no carregamento dos ativos estáticos no frontend. | 7 | 3 | 2 | 42 | Testes de regressão visual. |
-| F02 | Seleção de motivo de assistência. | O toque no botão não registra a seleção. | A solicitação não é processada. | Erro no mapeamento de eventos de clique (onClick). | 8 | 4 | 3 | 96 | Testes automatizados de interface. |
-| F03 | Exibição de textos grandes. | Os textos descritivos aparecem cortados. | Dificuldade de leitura. | Falta de adaptação responsiva para fontes maiores. | 6 | 5 | 2 | 60 | Testes exploratórios de acessibilidade. |
-| F04 | Seleção de categoria única. | O sistema permite selecionar múltiplas categorias simultaneamente. | Envio de carga de dados corrompida ao backend. | Ausência de bloqueio de estado (debounce). | 5 | 4 | 3 | 60 | Testes unitários no componente de estado. |
-| F05 | Exibição da interface principal. | A tela do aplicativo congela ao renderizar botões. | Impossibilidade total de uso pelo paciente. | Vazamento de memória no componente principal. | 8 | 3 | 4 | 96 | Testes de performance e análise de memória. |
-| F06 | Confirmação de envio. | A mensagem de sucesso não é exibida na tela. | Paciente clica repetidamente, gerando duplicidade. | Falha de retorno assíncrono da API para a interface. | 7 | 4 | 2 | 56 | Testes de integração de API (retornos assíncronos). |
-| F07 | Atualização de status. | O status do chamado congela em "Aguardando". | Quebra de confiança no sistema. | Falha na conexão WebSocket de escuta de estado. | 8 | 5 | 3 | 120 | Testes de resiliência de conexão. |
-| F08 | Transição para Concluído. | O status não transita para "Concluído" no app. | Paciente acredita que o fluxo falhou. | Erro de lógica no gerenciador de estados local. | 5 | 3 | 2 | 30 | Testes unitários no gerenciador de estado. |
-| F09 | Tratamento de falha de rede. | App exibe sucesso no envio mesmo sem conexão. | Falso positivo: aguarda socorro não registrado. | Ausência de validação de código HTTP e timeout. | 10 | 4 | 4 | 160 | Testes exploratórios simulando queda de rede. |
-| F10 | Prevenção de duplicidade. | Envio de múltiplos chamados em toques rápidos. | Poluição da fila de atendimento no painel. | Falta de idempotência na API de recebimento. | 6 | 6 | 2 | 72 | Testes de automação de API (envios concorrentes). |
-| F11 | Alerta visual de urgência. | Chamado de "Dor Forte" exibido na cor padrão. | Atraso no socorro crítico por falha na priorização. | Falha no mapeamento de marcadores no frontend. | 10 | 3 | 3 | 90 | Testes ponta a ponta (renderização condicional). |
-| F12 | Vibração contínua. | O dispositivo não vibra em chamados de urgência. | Profissional não percebe o chamado. | API nativa de vibração não invocada corretamente. | 9 | 4 | 3 | 108 | Testes de integração com hardware físico. |
-| F13 | Aceite em um toque. | A função "Aceite" falha ao ser tocada. | Atraso no fluxo operacional. | Conflito de renderização desativando eventos. | 7 | 5 | 3 | 105 | Testes de usabilidade e ciclo de vida de componentes. |
-| F14 | Exibição de chamados. | Alerta urgente sobrepõe outro alerta crítico. | Perda de visibilidade de paciente solicitante. | Lógica de empilhamento (Z-index) mal configurada. | 9 | 3 | 4 | 108 | Testes de layout simulando fila de chamados. |
-| F15 | Sincronização em tempo real. | Painel não recebe chamados sem atualização manual. | Perda do monitoramento em tempo real. | Queda do serviço de mensageria contínua. | 10 | 4 | 5 | 200 | Testes de carga no servidor de mensageria. |
-| F16 | RN01: Filtro de Higiene. | Chamados de "Limpeza" aparecem para enfermagem. | Equipe perde tempo triando demandas operacionais. | Falha na consulta de filtragem do banco de dados. | 6 | 5 | 3 | 90 | Testes de integração (consultas com restrição). |
-| F17 | Roteamento de Urgência. | Urgências são classificadas erroneamente como "Conforto". | Subnotificação de caso crítico. | Falha no algoritmo de parametrização da requisição. | 10 | 3 | 4 | 120 | Testes unitários no microsserviço de roteamento. |
-| F18 | Aceite Concorrente. | Dois profissionais aceitam o mesmo chamado simultaneamente. | Duplicidade de esforço operacional. | Ausência de controle de concorrência no banco. | 5 | 6 | 4 | 120 | Testes de concorrência com acessos simultâneos. |
-| F19 | Cancelamento automático. | Chamado incompleto gerado se a tela é desligada. | Sobrecarga de alarmes falsos na equipe. | Tratamento incorreto de conexões abortadas. | 6 | 4 | 3 | 72 | Testes de robustez com interrupções de ciclo. |
-| F20 | Ocultação de chamado assumido. | Chamado aceito não desaparece do painel dos demais. | Poluição visual permanente nos dispositivos. | Falha na transmissão de atualização para outros clientes. | 7 | 5 | 3 | 105 | Testes de mensageria com múltiplos subscritos. |
-| F21 | Identificação do leito. | Campo "Número do Leito" aparece em branco. | Colaborador não identifica o destino. | Falha no cruzamento de tabelas no backend. | 8 | 4 | 2 | 64 | Automação de testes de contrato de API. |
-| F22 | Exibição da hora exata. | Fuso horário divergente do local. | Confusão na organização cronológica da fila. | Falta de formatação de localidade no frontend. | 5 | 6 | 2 | 60 | Testes unitários de formatação de data/hora. |
-| F23 | Ação de Conclusão. | Botão "Concluído" fica inativo. | Fila de limpeza acumula chamados resolvidos. | Falha de controle de acesso (perfil operacional). | 7 | 4 | 3 | 84 | Testes de autorização (perfis não-clínicos). |
-| F24 | Proteção de Dados. | Informações clínicas aparecem no painel da Higiene. | Exposição indevida de dados sensíveis. | Uso de endpoint genérico (sem segmentação). | 9 | 2 | 4 | 72 | Testes de segurança e verificação de objetos (DTOs). |
-| F25 | Responsividade do Painel. | Painel não se ajusta a monitores antigos. | Dificuldade de operação em equipamentos legados. | Folhas de estilo sem regras de adaptação. | 5 | 5 | 2 | 50 | Testes exploratórios de resolução. |
-| F26 | Registro de abertura. | Hora de abertura não é gravada no banco. | Impossibilidade de auditar o tempo de espera. | Ausência do parâmetro de marcação temporal na inserção. | 7 | 4 | 4 | 112 | Testes de integração direta no banco. |
-| F27 | Registro de conclusão (SLA). | Tempo registrado baseia-se no relógio do dispositivo. | Inconsistência e manipulação de métricas. | Uso de função temporal local em vez do banco. | 8 | 5 | 4 | 160 | Testes de validação de origem de metadados temporais. |
-| F28 | Integridade temporal. | Conclusão salva com data anterior à abertura. | Corrupção de relatórios e cálculos. | Ausência de restrição de ordem cronológica no banco. | 6 | 2 | 3 | 36 | Testes de violação de restrições do banco de dados. |
-| F29 | Sincronização de encerramento. | Ação offline nunca é sincronizada com o servidor. | Chamado ativo permanentemente, distorcendo métricas. | Falta de armazenamento local e fila de sincronização. | 8 | 5 | 5 | 200 | Testes de transição de estado da rede (Service Workers). |
-| F30 | Duplicação de logs. | Múltiplos registros inseridos por atualizações de tela. | Crescimento descontrolado do banco de dados. | Falha na validação de unicidade da chave primária. | 5 | 6 | 4 | 120 | Testes de estresse de inserção de registros. |
+> A planilha completa com todas as colunas, cálculo de RPN e formatação está disponível para download em: **`FMEA_Cuidar_Plus.xlsx`** (gerada pela ferramenta).  
+> A tabela abaixo é a representação resumida para consulta rápida na Wiki.
 
-Matriz FMEA:
+| Nº | Função do Sistema | Item / Componente | Modo de Falha | Efeito da Falha | Causa Raiz | S | O | D | RPN | Ação de Controle |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Triagem e Classificação de Risco | Registro de sinais vitais | Falha no registro de sinais vitais (PA/temperatura) | Classificação incorreta de urgência; risco de atraso no atendimento crítico | Campo sem validação de intervalo fisiológico | 9 | 4 | 3 | **108** | Validação de range fisiológico + teste de boundary values |
+| 2 | Triagem e Classificação de Risco | Atribuição de nível de urgência | Urgência classificada incorretamente (Vermelho → Verde) | Paciente grave na fila comum; risco de óbito | Algoritmo não cobre combinações extremas de sinais vitais | 10 | 3 | 4 | **120** | Testes de decisão por tabela de verdade do Protocolo Manchester |
+| 3 | Triagem e Classificação de Risco | Atribuição de nível de urgência | Downgrade indevido de urgência após reclassificação | Paciente que piorou mantém classificação baixa | Sistema sem log de alterações; sem gatilho de revalidação | 8 | 3 | 4 | **96** | Log imutável de alterações; teste de regressão de nível |
+| 4 | Triagem e Classificação de Risco | Registro de queixas | Queixa principal não salva (timeout de sessão) | Médico atende sem contexto clínico | Timeout sem auto-save | 7 | 4 | 3 | **84** | Auto-save a cada 30 s; teste de persistência com timeout |
+| 5 | Triagem e Classificação de Risco | Registro de queixas | Dados de triagem duplicados para o mesmo paciente | Inconsistência no prontuário | Ausência de lock otimista | 6 | 5 | 3 | **90** | Lock pessimista por CPF; teste de concorrência |
+| 6 | Fila de Atendimento Inteligente | Ordenação por prioridade | Paciente Vermelho não posicionado no topo da fila | Atendimento tardio de caso crítico; risco de morte | Bug no algoritmo; condição de corrida | 10 | 2 | 3 | **60** | Teste de integração com inserção de Vermelho em fila mista |
+| 7 | Fila de Atendimento Inteligente | Ordenação por prioridade | Empate entre prioridades sem desempate por tempo de espera | Paciente mais antigo preterido | Ordenação ignora timestamp | 6 | 5 | 2 | **60** | Teste unitário com dois Amarelos de tempos distintos |
+| 8 | Fila de Atendimento Inteligente | Atualização dinâmica da fila | Fila não atualiza em tempo real no painel do médico | Médico chama paciente já atendido ou ignora crítico | WebSocket não reconecta após queda | 8 | 4 | 3 | **96** | Teste de reconexão: queda de 30 s e verificação de sincronização em 5 s |
+| 9 | Fila de Atendimento Inteligente | Atualização dinâmica da fila | Paciente removido da fila antes de ser atendido | Paciente retorna ao final da fila | Falha na transição de estados Chamado→Atendido | 7 | 3 | 3 | **63** | Diagrama de estados testado; teste de fluxo completo |
+| 10 | Fila de Atendimento Inteligente | Chamada do paciente | Paciente chamado sem notificação no app/painel | Paciente não comparece; fila trava | Falha no push notification sem fallback | 6 | 5 | 4 | **120** | Teste de notificação em foreground/background/fechado + fallback |
+| 11 | Geração Automática de Credenciais | Geração de senha (CPF+Nome) | Credencial gerada com CPF inválido | Paciente não consegue fazer login | Ausência de validação do dígito verificador | 6 | 3 | 2 | **36** | Teste com CPFs inválidos conhecidos |
+| 12 | Geração Automática de Credenciais | Geração de senha (CPF+Nome) | Duas contas criadas para o mesmo CPF | Histórico fragmentado; prontuário incompleto | Falta de constraint UNIQUE + race condition | 8 | 3 | 2 | **48** | Teste de stress: 50 requisições simultâneas com mesmo CPF |
+| 13 | Geração Automática de Credenciais | Geração de senha (CPF+Nome) | Senha gerada exposta em log do sistema | Violação de privacidade; acesso não autorizado | Debug logging em produção | 9 | 3 | 2 | **54** | SAST + verificação de ausência de senhas em logs de produção |
+| 14 | Geração Automática de Credenciais | Entrega da credencial | Credencial entregue ao paciente errado | Acesso ao prontuário de terceiro; violação de LGPD | Interface sem confirmação de identidade antes de imprimir | 9 | 2 | 3 | **54** | Confirmação visual CPF/Nome antes da impressão; audit log |
+| 15 | Geração Automática de Credenciais | Entrega da credencial | Falha silenciosa na geração da credencial | Paciente sai sem credencial | Exceção capturada e ignorada; ausência de feedback | 5 | 3 | 4 | **60** | Falha injetada; verificar exibição de erro + botão de reenvio |
+| 16 | Autenticação e Controle de Acesso | Login no app/web | Login com CPF de outra pessoa (brute-force) | Acesso indevido a prontuário alheio; violação de LGPD | Sem rate limiting no endpoint de login | 10 | 2 | 2 | **40** | Teste de penetração: 1000 tentativas; verificar bloqueio e CAPTCHA |
+| 17 | Autenticação e Controle de Acesso | Login no app/web | Sessão não expirada após inatividade | Dispositivo compartilhado permite acesso por terceiro | Token JWT sem TTL adequado (>24 h) | 7 | 4 | 3 | **84** | Teste de expiração após 30 min; verificar erro 401 |
+| 18 | Autenticação e Controle de Acesso | Controle de perfil (RBAC) | Paciente acessa API de triagem (escrita de sinais vitais) | Manipulação da própria classificação; fraude clínica | RBAC apenas no frontend; ausente na API | 9 | 2 | 2 | **36** | Teste de autorização: POST de triagem como Paciente → 403 |
+| 19 | Autenticação e Controle de Acesso | Controle de perfil (RBAC) | Médico acessa prontuários de outra unidade | Dados sensíveis expostos a profissional sem vínculo | Ausência de tenant isolation no banco | 8 | 3 | 2 | **48** | Teste multi-tenant: cross-unit access → 403 |
+| 20 | Histórico e Prontuário Digital | Visualização do histórico | Paciente visualiza prontuário de outro (IDOR) | Exposição de dados médicos; violação de LGPD | ID exposto na URL sem verificação de ownership | 10 | 2 | 2 | **40** | Teste de IDOR: alterar ID na URL → 403 |
+| 21 | Histórico e Prontuário Digital | Visualização do histórico | Dados do prontuário exibidos incompletos | Decisões clínicas sem informação completa | Falha em joins entre tabelas; dados parciais | 6 | 4 | 3 | **72** | Teste de integração com dados seed completos |
+| 22 | Histórico e Prontuário Digital | Registro de consulta | Diagnóstico salvo sem CID-10 | Prontuário incompleto; problema em auditoria e cobrança | Campo CID-10 opcional sem alerta | 6 | 5 | 4 | **120** | Teste de formulário sem CID + verificação de integridade no banco |
+| 23 | Histórico e Prontuário Digital | Registro de consulta | Consulta anterior sobrescrita por nova entrada | Perda de histórico clínico; sem rastreabilidade | UPDATE em vez de INSERT; sem versionamento | 9 | 2 | 2 | **36** | Teste de imutabilidade; verificação de histórico de versões |
+| 24 | Desempenho e Disponibilidade | Tempo de resposta sob carga | Sistema indisponível em pico (>500 usuários simultâneos) | Triagem paralisada; retorno ao processo manual; risco clínico | Sem load balancing; sem connection pooling | 9 | 3 | 3 | **243** | Teste de carga (k6): 500 usuários/10 min; meta p95 < 2 s |
+| 25 | Desempenho e Disponibilidade | Tempo de resposta sob carga | Lentidão crítica na exibição da fila (>5 s) | Médico não consegue chamar próximo paciente | Query sem índice; N+1 queries | 7 | 4 | 3 | **84** | Profiling com EXPLAIN ANALYZE; meta < 500 ms com 1000 pacientes |
+| 26 | Desempenho e Disponibilidade | Recuperação após falha | Dados de triagem perdidos após queda do servidor | Paciente reavaliado; atraso e retrabalho | Sem transação atômica; dados em memória antes da persistência | 8 | 2 | 3 | **48** | Chaos engineering: SIGKILL durante salvamento; verificar atomicidade |
+| 27 | Aplicativo Mobile | Compatibilidade de plataforma | App falha em Android < 10 / iOS < 14 | Pacientes com dispositivos defasados sem acesso | APIs modernas sem fallback; testes só em versões recentes | 5 | 5 | 4 | **100** | Appium em Android 9/10/12/14 e iOS 14/16/17 |
+| 28 | Aplicativo Mobile | Acessibilidade | Tela de triagem ilegível para deficiência visual | Enfermeiro comete erros de digitação; dado incorreto | Sem suporte TalkBack/VoiceOver; contraste insuficiente | 6 | 4 | 4 | **96** | Accessibility Scanner + Accessibility Inspector; WCAG 2.1 AA |
+| 29 | Aplicativo Mobile | Sincronização offline | Dados inseridos offline não sincronizados ao reconectar | Triagem em área sem sinal não aparece no sistema central | Sem mecanismo offline-first; sem retry automático | 8 | 4 | 3 | **96** | Teste offline: modo avião → reconexão → verificar sync em 60 s |
+| 30 | Segurança e LGPD | Proteção de dados em trânsito | Dados trafegam sem criptografia (HTTP em vez de HTTPS) | Interceptação de dados clínicos por atacante MitM | Sem redirecionamento forçado para HTTPS; certificado expirado | 9 | 2 | 2 | **36** | Teste SSL/TLS com ssllabs.com; verificar TLS 1.2+ e HSTS |
+| 31 | Segurança e LGPD | Proteção de dados em repouso | Banco de dados sem criptografia de campos sensíveis | Vazamento de CPF/diagnóstico em dump do banco; multa LGPD | Dados em texto plano; sem criptografia a nível de coluna | 8 | 2 | 3 | **48** | Auditoria de schema; SELECT direto verificando campos criptografados |
+| 32 | Segurança e LGPD | Auditoria e rastreabilidade | Ausência de log de auditoria para acesso a prontuários | Impossibilidade de investigar violações; não conformidade LGPD art. 37 | Sistema não registra quem acessou o quê e quando | 8 | 3 | 8 | **192** | Teste de auditoria: verificar log com userID, timestamp, IP e prontuárioID |
 
-Representação gráfica da criticidade baseada no cruzamento de Severidade e Ocorrência dos modos de falha identificados.
+---
 
-| Ocorrência \ Severidade | Baixa (1-3) | Média (4-6) | Alta (7-8) | Crítica (9-10) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Frequente (7-10)** | | | | |
-| **Ocasional (4-6)** | | F03, F04, F10, F16, F18, F19, F22, F25, F30 | F02, F06, F07, F13, F20, F21, F23, F26, F27, F29 | F09, F12, F15 |
-| **Rara (1-3)** | | F08, F28 | F01, F05 | F11, F14, F17, F24 |
+## Critérios de Pontuação FMEA
 
+### Severidade (S)
+| Pontuação | Critério |
+|-----------|----------|
+| 10 | Falha compromete segurança do paciente ou viola gravemente LGPD |
+| 8–9 | Impacto clínico grave ou violação regulatória significativa |
+| 6–7 | Degradação relevante do serviço ou experiência do paciente |
+| 4–5 | Inconveniente moderado; retrabalho necessário |
+| 1–3 | Impacto mínimo; facilmente contornável |
+
+### Ocorrência (O)
+| Pontuação | Critério |
+|-----------|----------|
+| 9–10 | Falha quase certa (sem controles existentes) |
+| 7–8 | Alta probabilidade (controles insuficientes) |
+| 5–6 | Probabilidade moderada |
+| 3–4 | Baixa probabilidade (controles parciais) |
+| 1–2 | Improvável (controles robustos) |
+
+### Detecção (D)
+| Pontuação | Critério |
+|-----------|----------|
+| 9–10 | Sem mecanismo de detecção existente |
+| 7–8 | Detecção improvavelmente observada em produção |
+| 5–6 | Detectável por monitoramento ocasional |
+| 3–4 | Detectável por testes automatizados ou alertas |
+| 1–2 | Detecção quase certa antes de chegar ao usuário |
+
+### Classificação do RPN
+| Faixa RPN | Classificação | Ação Necessária |
+|-----------|--------------|-----------------|
+| ≥ 200 |  Crítico | Ação imediata obrigatória; bloquear release |
+| 100–199 |  Alto | Plano de ação em até 30 dias |
+| 50–99 |  Médio | Monitorar e planejar ação |
+| < 50 |  Baixo | Registrar e revisar periodicamente |
+
+---
+
+## Matriz FMEA
+
+A matriz abaixo representa os riscos identificados com base nos eixos **Severidade (S)** × **Ocorrência (O)**. Cada célula mostra os números dos modos de falha posicionados naquele cruzamento. O gradiente de cor indica o nível de risco combinado.
+
+```
+        OCORRÊNCIA →
+S  ↓  | O=1 | O=2 | O=3 | O=4 | O=5 |
+------+-----+-----+-----+-----+-----+
+S=10  |     | 16  |  2  |     |     |  ← Zona CRÍTICA
+S= 9  | 30  |13,14| 1,13|     |     |
+S= 8  |     |19,23| 12  |8,29 | 5   |
+S= 7  |     | 17  |     |4,25 |     |
+S= 6  | 18  | 7   |11   |21,28| 5,7 |
+S= 5  |     |     | 15  |27   |     |
+```
+
+>  **Zona crítica (S×O ≥ 20):** Modos 2, 24 — Urgência incorreta e Indisponibilidade em pico  
+>  **Zona alta (S×O 10–19):** Modos 1, 8, 10, 22, 25, 29, 32  
+> **Modos de maior RPN:** #24 (RPN=243), #32 (RPN=192), #10 (RPN=120), #2 (RPN=120), #22 (RPN=120)
+
+---
+
+## Distribuição por Função do Sistema
+
+| Função | Qtde. de Modos de Falha | RPN Máximo |
+|--------|------------------------|------------|
+| Triagem e Classificação de Risco | 5 | 120 |
+| Fila de Atendimento Inteligente | 5 | 120 |
+| Geração Automática de Credenciais | 5 | 60 |
+| Autenticação e Controle de Acesso | 4 | 84 |
+| Histórico e Prontuário Digital | 4 | 120 |
+| Desempenho e Disponibilidade | 3 | 243 |
+| Aplicativo Mobile | 3 | 100 |
+| Segurança e LGPD | 3 | 192 |
+| **Total** | **32** | **243** |
+
+---
+
+*Referências metodológicas: CARPINETTI, L. C. R. Gestão da qualidade. São Paulo: Atlas, 2016; LOZADA, G.; AFFONSO, L. M. F.; PEZZATTO, A. T. Sistema de controle da qualidade. Porto Alegre: SAGAH, 2018.*
