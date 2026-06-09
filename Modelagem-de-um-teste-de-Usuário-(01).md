@@ -1,83 +1,185 @@
-## Responsável: Guilherme
 
-**Testes de Interface de Usuário (UI) com Robot Framework**
+# Relatório de Testes de Interface de Usuário (UI)
 
-**Teste Automatizado 1:** Cadastro Front-end Válido
+## Integrante Responsável
 
-**Técnica Aplicada:** Particionamento de Equivalência (Fluxo de UI).
+| Campo | Informação |
+|---------|---------|
+| Responsável | Guilherme |
+| Módulo | Triagem |
+| História de Usuário | HU-012 |
+| Ferramenta | Robot Framework |
+| Tipo de Teste | Teste Funcional de Interface (UI) |
 
-### **Modelagem Detalhada e Critérios:**
+---
 
-**Objetivo do Critério:** Validar se a interface gráfica consegue coletar os dados de uma partição válida, formatá-los corretamente e exibir o feedback visual adequado após a resposta do backend.
+# Modelagem de Teste de Interface
 
-**Critérios de Interação:** O teste simula a Persona Clara inserindo dados da classe válida. A asserção principal é garantir que o DOM (Document Object Model) seja atualizado com a mensagem de sucesso.
+## Funcionalidade Testada
 
+Tela de Triagem de Pacientes.
 
-### Código Fonte (Robot):
+### URL da Aplicação
 
-***Settings***
+```http
+http://localhost:8080/triagem
+```
+
+---
+
+## Caso de Teste 01 – Cadastro Front-end Válido
+
+### Técnica Aplicada
+
+Particionamento de Equivalência.
+
+### Objetivo
+
+Validar se a interface gráfica coleta corretamente os dados pertencentes à classe válida, envia as informações para o backend e exibe a mensagem de sucesso ao usuário.
+
+### Critérios de Teste
+
+- Permitir o preenchimento dos campos obrigatórios.
+- Enviar dados válidos para a API.
+- Exibir confirmação visual após o processamento.
+- Atualizar corretamente os elementos da interface.
+
+### Dados de Entrada
+
+| Campo | Valor |
+|---------|---------|
+| Paciente | Carlos Silva |
+| Idade | 45 |
+| Temperatura | 37.2 |
+| Sintomas | Dores abdominais |
+| Nível de Urgência | AMARELO |
+
+### Resultado Esperado
+
+Triagem registrada com sucesso.
+
+### Implementação (Robot Framework)
+
+```robot
+*** Settings ***
 Library    SeleniumLibrary
 Test Teardown    Close Browser
 
-***Test Cases***
+*** Test Cases ***
 CT01 - Validar Particao de Equivalencia Positiva na Interface
     Open Browser    http://localhost:8080/triagem    chrome
     Maximize Browser Window
     Wait Until Element Is Visible    id=pacienteNome    5s
-    
-    # Preenchimento com classe válida representativa
+
     Input Text    id=pacienteNome       Carlos Silva
     Input Text    id=idade              45
     Input Text    id=temperatura        37.2
     Input Text    id=sintomas           Dores abdominais
     Select From List By Label    id=nivelUrgencia    AMARELO
-    
+
     Click Button    id=btnSalvarTriagem
-    
-    # Critério de aceite visual
+
     Wait Until Page Contains    Triagem registrada com sucesso    5s
     Page Should Contain    Triagem registrada com sucesso
+```
 
-Teste Automatizado 2: Aceitação de Input Limite no Front-end
-Técnica Aplicada: Análise de Valor Limite (Fronteira UI / HTML5).
+---
 
-### Modelagem Detalhada e Critérios:
+## Caso de Teste 02 – Aceitação de Input no Limite Inferior
 
-Objetivo do Critério: O frontend possui suas próprias regras de validação nativas. O objetivo é garantir que a interface gráfica respeite o limite inferior válido estipulado pelo negócio (0) e não bloqueie o fluxo do usuário antes mesmo de chegar na API.
+### Técnica Aplicada
 
-### Código Fonte (Robot):
+Análise de Valor Limite (Boundary Value Analysis).
 
-***Settings***
+### Objetivo
+
+Validar se o frontend aceita o limite inferior permitido pela regra de negócio para o campo idade.
+
+### Critérios de Teste
+
+- Permitir o preenchimento da idade igual a 0.
+- Não bloquear o envio por validações HTML incorretas.
+- Encaminhar a requisição para a API.
+- Exibir confirmação visual de sucesso.
+
+### Dados de Entrada
+
+| Campo | Valor |
+|---------|---------|
+| Paciente | Bebê Souza |
+| Idade | 0 |
+| Temperatura | 36.5 |
+| Sintomas | Choro contínuo |
+| Nível de Urgência | VERDE |
+
+### Resultado Esperado
+
+- O navegador não deve exibir mensagens de bloqueio.
+- A operação deve ser concluída com sucesso.
+- A mensagem de confirmação deve ser apresentada ao usuário.
+
+### Implementação (Robot Framework)
+
+```robot
+*** Settings ***
 Library    SeleniumLibrary
 Test Teardown    Close Browser
 
-***Test Cases***
+*** Test Cases ***
 CT02 - Validar Limite Inferior Válido no Input do HTML
     Open Browser    http://localhost:8080/triagem    chrome
     Maximize Browser Window
     Wait Until Element Is Visible    id=idade    5s
-    
+
     Input Text    id=pacienteNome       Bebê Souza
-    # Teste de Borda Inferior
     Input Text    id=idade              0
     Input Text    id=temperatura        36.5
     Input Text    id=sintomas           Choro contínuo
     Select From List By Label    id=nivelUrgencia    VERDE
-    
+
     Click Button    id=btnSalvarTriagem
-    
-    # O navegador não pode bloquear o envio
+
     Page Should Not Contain    A idade deve ser maior que zero
     Wait Until Page Contains    Triagem registrada com sucesso    5s
+```
 
-### Conclusão dos Testes - Integrante 01 (Módulo de Triagem)
+---
 
-A execução da bateria de testes focada no Módulo de Triagem (HU-012) atestou a robustez e a confiabilidade do sistema **AppCuidar+** no registro inicial de pacientes. Através da aplicação rigorosa das técnicas de **Particionamento de Equivalência** e **Análise de Valor Limite**, foi possível validar tanto o comportamento do servidor (via *Postman*) quanto a experiência do usuário final (via *Robot Framework*).
+# Relatório de Execução dos Testes
 
-#### Resultados Alcançados:
+## Ambiente de Testes
 
-* **Confiabilidade da API:** O backend demonstrou estar preparado para processar a "classe válida" de dados perfeitamente, retornando o `Status 200 OK` dentro do tempo de resposta aceitável. Mais importante ainda, a API passou com sucesso no teste de limite crítico (`idade = 0`), provando que a lógica de negócio foi bem implementada e não rejeitará o atendimento de recém-nascidos por falhas de validação restritiva (ex: `@Min`).
-* **Integração e Interface (UI):** A automação via Robot Framework confirmou que o front-end está se comunicando corretamente com os endpoints documentados no *Swagger*. A interface provou ser fluida, permitindo o preenchimento dos dados do limite inferior sem que o navegador travasse a requisição precocemente com validações HTML5 incorretas.
+| Item | Valor |
+|---------|---------|
+| Ferramenta de Automação | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| Ambiente | Localhost |
+| URL Base | http://localhost:8080/triagem |
 
+---
 
- 
+## Resultados Obtidos
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---------|---------|---------|---------|
+| CT01 – Cadastro Front-end Válido | Mensagem de sucesso exibida | Mensagem exibida corretamente | Aprovado |
+| CT02 – Limite Inferior Válido | Idade 0 aceita pelo sistema | Operação realizada com sucesso | Aprovado |
+
+---
+
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+|---------|---------|---------|
+| 2 | 2 | 0 |
+
+---
+
+# Conclusão
+
+A execução dos testes de interface do módulo de Triagem demonstrou que a aplicação atende aos requisitos funcionais definidos na História de Usuário HU-012.
+
+Os testes baseados nas técnicas de Particionamento de Equivalência e Análise de Valor Limite confirmaram que a interface permite o preenchimento correto dos dados, realiza a integração com o backend sem falhas e apresenta o retorno esperado ao usuário.
+
+Além disso, foi validado que o limite inferior da regra de negócio para o campo idade (valor igual a 0) é aceito tanto pela interface quanto pela API, garantindo o correto atendimento de recém-nascidos e evitando bloqueios indevidos por validações do navegador.
