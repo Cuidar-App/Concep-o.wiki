@@ -1,35 +1,35 @@
-<html>
-<body>
-<!--StartFragment--><h1 data-start="4123" data-end="4172">CT-09 - Ausência de Alerta para Dados Inválidos</h1>
-<ul data-start="4174" data-end="4370">
-<li data-start="4174" data-end="4226">
-<strong data-start="4176" data-end="4212">História de Usuário Relacionada:</strong> Enfª. Cláudia
-</li>
-<li data-start="4227" data-end="4265">
-<strong data-start="4229" data-end="4247">Tipo de Teste:</strong> Controle de Falha
-</li>
-<li data-start="4266" data-end="4317">
-<strong data-start="4268" data-end="4289">Técnica Aplicada:</strong> Tabela de Decisão (Regra 4)
-</li>
-<li data-start="4318" data-end="4370">
-<strong data-start="4320" data-end="4338">Pré-condições:</strong> Aplicativo da enfermagem ativo.
-</li>
-</ul>
-<h2 data-start="4372" data-end="4391">Cenário de Teste</h2>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | Simular recebimento de categoria inválida. | Requisição processada pelo sistema.
-2 | Observar a interface da enfermagem. | Nenhuma notificação é exibida.
-3 | Verificar vibração do dispositivo. | Não ocorre vibração.
+# Teste-CT-TD-08
 
-</div></div>
-<h2 data-start="4707" data-end="4724">Dados de Teste</h2>
-<ul data-start="4726" data-end="4812">
-<li data-start="4726" data-end="4762">
-<strong data-start="4728" data-end="4741">Entradas:</strong> Tipo_Chamado = NULL.
-</li>
-<li data-start="4763" data-end="4812">
-<strong data-start="4765" data-end="4790">Resultados Esperados:</strong> Nenhum alerta gerado.</li></ul><!--EndFragment-->
-</body>
-</html>
+## Técnica: Tabela de Decisão (TD)
+
+### Matriz de Decisão Base para o Caso 08
+
+| Condições / Variáveis | Regra 4 (Dados Inválidos) |
+|----------------------|--------------------------|
+| Tipo de Chamado | Desconhecido |
+| Visualizador de Perfil | Qualquer Perfil |
+| Ação: Alerta Visual | Sem Alerta |
+| Ação: Vibração | Desativada |
+| Ação: Visível na Enfermagem? | Não |
+
+---
+
+# CT-09 - Ausência de Alerta para Dados Inválidos
+
+- **História de Usuário Relacionada:** Enfª. Cláudia
+- **Tipo de Teste:** Controle de Falha
+- **Técnica Aplicada:** Tabela de Decisão (Regra 4)
+- **Pré-condições:** Aplicativo da enfermagem ativo.
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|------|-----------------|--------------------|
+| 1 | Simular o recebimento de uma categoria inválida. | A requisição é processada pelo sistema e identificada como dado inválido. |
+| 2 | Observar a interface da enfermagem. | Nenhuma notificação é exibida no painel da enfermagem. |
+| 3 | Verificar a vibração do dispositivo. | Não ocorre vibração no dispositivo. |
+
+## Dados de Teste
+
+- **Entradas:** Tipo_Chamado = NULL.
+- **Resultados Esperados:** Nenhum alerta é gerado. O sistema aplica a Regra 4 da matriz de decisão, mantendo ausência de alerta visual, vibração desativada e não exibição para o perfil Enfermagem.
