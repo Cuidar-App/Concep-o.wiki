@@ -23,8 +23,18 @@ Selecione um caso de teste abaixo para visualizar suas pré-condições, cenári
 
 ###  Análise de Valor de Borda (AVB)
 
-* [[Transição de Status do Chamado do Paciente (Aceite)|Teste‐CT‐03]]
-* [[Registro do Tempo de Atendimento da Higiene (Controle de Falha)|Teste‐CT‐04]]
+* [[Transição de Status do Chamado do Paciente (Aceite)|Teste‐CT‐AVB‐01]]
+* [[Registro do Tempo de Atendimento da Higiene (Controle de Falha)|Teste‐CT‐AVB‐02]]
+* [[Aceite do Chamado na Borda Inicial do Atendimento (Aceite)|Teste‐CT‐AVB‐03]]
+* [[Conclusão na Borda Final do Fluxo (Aceite)|Teste‐CT‐AVB‐04]]
+* [[Validação do Menor Número de Leito Permitido (Aceite)|Teste‐CT‐AVB‐05]]
+* [[Validação da Primeira Atualização de Status (Aceite)|Teste‐CT‐AVB‐06]]
+* [[Tempo de Atendimento na Borda de 1 Segundo (Aceite)|Teste‐CT‐AVB‐07]]
+* [[Tempo de Atendimento na Borda Superior de SLA (Controle de Falha)|Teste‐CT‐AVB‐08]]
+* [[Validação de Horário Cronológico Mínimo (Controle de Falha)|Teste‐CT‐AVB‐09]]
+* [[Sincronização no Limite de RNF01 (Aceite)|Teste‐CT‐AVB‐10]]
+* [[Sincronização Exatamente no Limite Máximo (Controle de Falha)|Teste‐CT‐AVB‐11]]
+* [[Transição Imediata para Concluído sem Estado Intermediário (Controle de Falha)|Teste‐CT‐AVB‐12]]
 
 ###  Tabela de Decisão (TD)
 
