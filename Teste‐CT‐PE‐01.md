@@ -14,7 +14,7 @@
 | Classe válida | Categorias existentes: "Dor", "Higiene", "Conforto", "Dúvidas" | O sistema deve aceitar a solicitação e criar o chamado. |
 | Classe inválida | Categoria inexistente, código inválido ou valor nulo | O sistema deve rejeitar a solicitação e não criar chamado inválido. |
 
-> Este caso de teste valida a classe válida de equivalência, utilizando a categoria "Dor" como representante das categorias existentes.
+Este caso de teste valida a classe válida de equivalência, utilizando a categoria "Dor" como representante das categorias existentes.
 
 ## Cenário de Teste
 
