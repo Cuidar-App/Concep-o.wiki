@@ -1,40 +1,45 @@
-<html>
-<body>
-<!--StartFragment--><h2 data-start="1790" data-end="1854">CT-05 - Validação do Menor Número de Leito Permitido (Aceite)</h2>
-<ul data-start="1856" data-end="2054">
-<li data-start="1856" data-end="1925">
-<strong data-start="1858" data-end="1894">História de Usuário Relacionada:</strong> 3. Ricardo (Equipe de Higiene)
-</li>
-<li data-start="1926" data-end="1953">
-<strong data-start="1928" data-end="1946">Tipo de Teste:</strong> Aceite
-</li>
-<li data-start="1954" data-end="2003">
-<strong data-start="1956" data-end="1977">Técnica Aplicada:</strong> Análise de Valor de Borda
-</li>
-<li data-start="2004" data-end="2054">
-<strong data-start="2006" data-end="2024">Pré-condições:</strong> Existe um chamado de limpeza.
-</li>
-</ul>
-<h3 data-start="2056" data-end="2078">Limites de Entrada</h3>
-<ul data-start="2080" data-end="2105">
-<li data-start="2080" data-end="2105">
-Borda Inferior: Leito 1
-</li>
-</ul>
-<h3 data-start="2107" data-end="2127">Cenário de Teste</h3>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | Abrir um chamado associado ao Leito 1. | Chamado é registrado.
-2 | Acessar o painel operacional. | Leito é exibido corretamente.
+# Teste-CT-AVB-05
 
-</div></div>
-<h3 data-start="2352" data-end="2370">Dados de Teste</h3>
-<ul data-start="2372" data-end="2475">
-<li data-start="2372" data-end="2404">
-<strong data-start="2374" data-end="2387">Entradas:</strong> NumeroLeito = 1.
-</li>
-<li data-start="2405" data-end="2475">
-<strong data-start="2407" data-end="2432">Resultados Esperados:</strong> Exibição correta do menor leito permitido.</li></ul><!--EndFragment-->
-</body>
-</html>
+## Técnica: Análise de Valor de Borda (AVB)
+
+# CT-05 - Validação do Menor Número de Leito Permitido (Aceite)
+
+- **História de Usuário Relacionada:** 3. Ricardo (Equipe de Higiene)
+- **Tipo de Teste:** Aceite
+- **Técnica Aplicada:** Análise de Valor de Borda aplicada ao menor número de leito permitido.
+- **Pré-condições:** Existe um chamado de limpeza associado a um leito hospitalar.
+
+## Limites de Entrada
+
+A análise considera o menor número de leito permitido pelo sistema para exibição no painel operacional da equipe de Higiene.
+
+```text
+Número mínimo permitido de leito = 1
+```
+
+- **Valor inválido abaixo da borda inferior:** NumeroLeito = 0.
+- **Borda inferior válida:** NumeroLeito = 1.
+- **Valor imediatamente acima da borda inferior:** NumeroLeito = 2.
+- **Regra esperada:** o sistema deve aceitar apenas números de leito maiores ou iguais a 1.
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|------|-----------------|--------------------|
+| 1 | Abrir um chamado de limpeza associado ao Leito 1. | O chamado é registrado corretamente, pois o Leito 1 representa a borda inferior válida. |
+| 2 | Acessar o painel operacional da equipe de Higiene. | O sistema exibe corretamente o chamado associado ao Leito 1. |
+| 3 | Tentar registrar ou exibir um chamado associado ao Leito 0. | O sistema bloqueia ou rejeita o registro, pois o número do leito está abaixo da borda mínima permitida. |
+| 4 | Abrir um chamado associado ao Leito 2. | O chamado é registrado corretamente, pois o valor está imediatamente acima da borda inferior válida. |
+
+## Dados de Teste
+
+- **Entrada inválida abaixo da borda:** NumeroLeito = 0.
+- **Entrada válida na borda inferior:** NumeroLeito = 1.
+- **Entrada válida acima da borda inferior:** NumeroLeito = 2.
+
+## Resultados Esperados
+
+- O sistema deve rejeitar ou impedir chamados com NumeroLeito = 0.
+- O sistema deve aceitar e exibir corretamente chamados associados ao NumeroLeito = 1.
+- O sistema deve aceitar e exibir corretamente chamados associados ao NumeroLeito = 2.
+- O painel da equipe de Higiene deve apresentar o número do leito de forma correta, sem campo vazio, nulo ou inválido.
