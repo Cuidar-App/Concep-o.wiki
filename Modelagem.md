@@ -6,7 +6,7 @@ Selecione um caso de teste abaixo para visualizar suas pré-condições, cenári
 
 --- 
 
-###  Partição de Equivalência (PE)
+###  Particionamento de Equivalência (PE)
 
 * [[Validação de Categorias de Solicitação do Paciente (Aceite)|Teste‐CT‐TD‐01]]
 * [[Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)|Teste‐CT‐PE‐02]]
