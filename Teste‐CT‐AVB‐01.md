@@ -1,6 +1,6 @@
  **Técnica: Análise de Valor de Borda (AVB)**
 
-### CT-03 - Transição de Status do Chamado do Paciente (Aceite)
+### CT-01 - Transição de Status do Chamado do Paciente (Aceite)
 
 * **História de Usuário Relacionada:** 1. Sr. Joaquim (Paciente)
 * **Tipo de Teste:** Aceite
