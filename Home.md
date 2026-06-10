@@ -16,7 +16,7 @@ O **AppCuidar+** é um projeto voltado para apoiar a comunicação hospitalar, o
 
 * [[Plano de Qualidade|Plano de Qualidade]]
 
-* [[Tabela FMEA, Matriz FMEA, modo de falha e teste/ação de controle|Análise e Controle de Risco de Produto]]
+* [[Tabela FMEA, Matriz FMEA, Modo de Falha e Teste/Ação de Controle|Análise e Controle de Risco de Produto]]
 
 * [[Controle de Risco|Controle de Risco]]
 
