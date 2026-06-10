@@ -1,6 +1,6 @@
  **Técnica: Tabela de Decisão (TD)**
 
-**Matriz de Decisão Base para os Casos 05**
+**Matriz de Decisão Base para os Casos 01**
 
 | Condições / Variáveis | Regra 1 (Urgência) | Regra 2 (Conforto) | Regra 3 (Limpeza) | Regra 4 (Dados Inválidos) |
 | :--- | :--- | :--- | :--- | :--- |
