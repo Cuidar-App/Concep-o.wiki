@@ -38,5 +38,15 @@ Selecione um caso de teste abaixo para visualizar suas pré-condições, cenári
 
 ###  Tabela de Decisão (TD)
 
-* [[Regras de Notificação e Núcleos para Enfermagem (Aceite)|Teste‐CT‐05]]
-* [[Visibilidade e Atendimento de Chamados por Perfil (Controle de Falha)|Teste‐CT‐06]]
+* [[Regras de Notificação e Núcleos para Enfermagem (Aceite)|Teste‐CT‐TD‐01]]
+* [[Visibilidade e Atendimento de Chamados por Perfil (Controle de Falha)|Teste‐CT‐TD‐02]]
+* [[Exposição de Chamado de Conforto para Enfermagem|Teste‐CT‐TD‐03]]
+* [[Ausência de Vibração para Chamado de Conforto|Teste‐CT‐TD‐04]]
+* [[Ocultação de Chamado de Limpeza para Enfermagem|Teste‐CT‐TD‐05]]
+* [[Visualização Exclusiva de Limpeza para Higiene|Teste‐CT‐TD‐06]]
+* [[Tratamento de Tipo de Chamado Desconhecido|Teste‐CT‐TD‐07]]
+* [[Ausência de Alerta para Dados Inválidos|Teste‐CT‐TD‐08]]
+* [[Priorização Visual de Dor Forte|Teste‐CT‐TD‐09]]
+* [[Encerramento de Alerta após Aceite|Teste‐CT‐TD‐10]]
+* [[Separação de Chamados por Perfil|Teste‐CT‐TD‐11]]
+* [[Validação Simultânea das Quatro Regras da Matriz|Teste‐CT‐TD‐12]]
