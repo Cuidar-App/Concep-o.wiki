@@ -1,44 +1,41 @@
-<html>
-<body>
-<!--StartFragment--><h2 data-start="991" data-end="1044">CT-04 - Conclusão na Borda Final do Fluxo (Aceite)</h2>
-<ul data-start="1046" data-end="1249">
-<li data-start="1046" data-end="1114">
-<strong data-start="1048" data-end="1084">História de Usuário Relacionada:</strong> 2. Enfª. Cláudia (Enfermagem)
-</li>
-<li data-start="1115" data-end="1142">
-<strong data-start="1117" data-end="1135">Tipo de Teste:</strong> Aceite
-</li>
-<li data-start="1143" data-end="1192">
-<strong data-start="1145" data-end="1166">Técnica Aplicada:</strong> Análise de Valor de Borda
-</li>
-<li data-start="1193" data-end="1249">
-<strong data-start="1195" data-end="1213">Pré-condições:</strong> Chamado em status "Em Atendimento".
-</li>
-</ul>
-<h3 data-start="1251" data-end="1281">Limites de Estados Válidos</h3>
-<ul data-start="1283" data-end="1345">
-<li data-start="1283" data-end="1320">
-Borda Intermediária: Em Atendimento
-</li>
-<li data-start="1321" data-end="1345">
-Borda Final: Concluído
-</li>
-</ul>
-<h3 data-start="1347" data-end="1367">Cenário de Teste</h3>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | Visualizar chamado em atendimento. | Status exibido corretamente.
-2 | Executar a ação "Concluído". | Sistema altera o status.
-3 | Consultar acompanhamento. | Status exibido como "Concluído".
+# Teste-CT-AVB-04
 
-</div></div>
-<h3 data-start="1658" data-end="1676">Dados de Teste</h3>
-<ul data-start="1678" data-end="1783">
-<li data-start="1678" data-end="1718">
-<strong data-start="1680" data-end="1693">Entradas:</strong> Evento FinalizarChamado.
-</li>
-<li data-start="1719" data-end="1783">
-<strong data-start="1721" data-end="1746">Resultados Esperados:</strong> Transição válida para a borda final.</li></ul><!--EndFragment-->
-</body>
-</html>
+## Técnica: Análise de Valor de Borda (AVB)
+
+# CT-04 - Conclusão na Borda Final do Fluxo (Aceite)
+
+- **História de Usuário Relacionada:** 2. Enfª. Cláudia (Enfermagem)
+- **Tipo de Teste:** Aceite
+- **Técnica Aplicada:** Análise de Valor de Borda aplicada ao limite final do ciclo de vida do chamado.
+- **Pré-condições:** Existe um chamado em status "Em Atendimento".
+
+## Limites de Estados Válidos
+
+A análise considera a borda final do fluxo de atendimento, em que o chamado deixa o estado de atendimento ativo e passa para o estado encerrado.
+
+```text
+[Em Atendimento] -> [Concluído]
+```
+
+- **Borda intermediária válida:** status "Em Atendimento".
+- **Borda final válida:** status "Concluído".
+- **Condição inválida anterior à borda:** tentativa de concluir um chamado ainda em status "Aguardando".
+- **Condição inválida após a borda:** tentativa de concluir novamente um chamado já em status "Concluído".
+- **Regra esperada:** somente chamados em status "Em Atendimento" podem ser finalizados.
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|------|-----------------|--------------------|
+| 1 | A enfermeira visualiza um chamado com status "Em Atendimento". | O sistema exibe corretamente o chamado na borda intermediária do ciclo. |
+| 2 | A enfermeira executa a ação "Concluído". | O sistema realiza a transição válida de "Em Atendimento" para "Concluído". |
+| 3 | Consultar o acompanhamento do chamado. | O status exibido corresponde exatamente à borda final: "Concluído". |
+| 4 | Tentar finalizar um chamado ainda em status "Aguardando". | O sistema bloqueia a transição inválida, pois o chamado não passou pela etapa "Em Atendimento". |
+| 5 | Tentar executar novamente a ação "Concluído" em um chamado já finalizado. | O sistema bloqueia a duplicidade de conclusão, mantendo o status "Concluído". |
+
+## Dados de Teste
+
+- **Entrada válida:** Evento FinalizarChamado com Status_Atual = "Em Atendimento".
+- **Entrada inválida anterior à borda:** Evento FinalizarChamado com Status_Atual = "Aguardando".
+- **Entrada inválida após a borda:** Evento FinalizarChamado com Status_Atual = "Concluído".
+- **Resultados Esperados:** O sistema deve permitir a conclusão apenas quando o chamado estiver na borda intermediária "Em Atendimento". Após a finalização, o status deve ser atualizado para "Concluído". Tentativas de finalizar chamados em "Aguardando" ou já "Concluído" devem ser bloqueadas para preservar a sequência correta do ciclo de vida do chamado.
