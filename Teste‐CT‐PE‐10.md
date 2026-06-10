@@ -1,11 +1,33 @@
-<html>
-<body>
-<!--StartFragment--><h2><span>CT-10 - Ocultação de Chamado Clínico para Higiene (Controle de Falha)</span></h2><ul data-spread="false"><li><span>História de Usuário Relacionada: Ricardo (Equipe de Higiene)</span></li><li><span>Tipo de Teste: Controle de Falha</span></li><li><span>Técnica Aplicada: Partição de Equivalência</span></li></ul><h3><span>Partições consideradas</span></h3><ul data-spread="false"><li><span>Permitidas: Limpeza.</span></li><li><span>Proibidas: Dor Forte.</span></li></ul><h3><span>Cenário de Teste</span></h3>
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | Gerar chamado de Dor Forte. | Chamado é registrado.
-2 | Acessar painel da Higiene. | Chamado não aparece.
+# Técnica: Partição de Equivalência (PE)
 
-<h3><span>Dados de Teste</span></h3><ul data-spread="false"><li><span>Entradas: Tipo_Chamado = Dor Forte.</span></li><li><span>Resultados Esperados: Nenhuma visualização para o perfil de Higiene.</span></li></ul><!--EndFragment-->
-</body>
-</html>
+## CT-10 - Ocultação de Chamado Clínico para Higiene (Controle de Falha)
+
+- **História de Usuário Relacionada:** Ricardo (Equipe de Higiene)
+- **Tipo de Teste:** Controle de Falha
+- **Técnica Aplicada:** Partição de Equivalência
+- **Pré-condições:** Existe um chamado clínico ativo da categoria "Dor Forte" registrado no sistema.
+
+## Partições Consideradas
+
+| Classe de Equivalência | Dados Representativos | Resultado Esperado |
+|------------------------|----------------------|--------------------|
+| Classe permitida para Higiene | "Limpeza", "Higienização" | O chamado deve aparecer no painel da equipe de Higiene. |
+| Classe não permitida para Higiene | "Dor Forte", "Conforto" | O chamado não deve aparecer no painel da equipe de Higiene, pois pertence ao fluxo clínico da Enfermagem. |
+
+Este caso de teste valida a classe não permitida para Higiene, utilizando Tipo_Chamado = "Dor Forte" como representante dos chamados clínicos que não devem ser exibidos no painel operacional da equipe de Higiene.
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|:----:|-----------------|--------------------|
+| 1 | Gerar um chamado clínico com Tipo_Chamado = "Dor Forte". | O chamado é registrado corretamente no sistema global. |
+| 2 | Acessar o painel operacional da equipe de Higiene. | O chamado de "Dor Forte" não é exibido para o perfil Higiene. |
+| 3 | Verificar a lista de chamados disponível para Higiene. | A lista exibe apenas chamados operacionais permitidos, como "Limpeza" ou "Higienização". |
+| 4 | Verificar se houve notificação no painel de Higiene. | O sistema não gera alerta visual, sonoro ou vibração para o perfil Higiene em relação ao chamado clínico. |
+
+## Dados de Teste
+
+- **Entrada inválida para o perfil Higiene:** Tipo_Chamado = "Dor Forte".
+- **Perfil Visualizador:** Higiene.
+- **Classe de equivalência validada:** Chamado clínico não permitido para Higiene.
+- **Resultados Esperados:** O chamado de "Dor Forte" é registrado no sistema, mas não é exibido no painel da equipe de Higiene. O sistema não deve gerar notificação, alerta ou disponibilidade de atendimento para esse perfil.
