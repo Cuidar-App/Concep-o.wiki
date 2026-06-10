@@ -1,40 +1,46 @@
-<html>
-<body>
-<!--StartFragment--><h2 data-start="2482" data-end="2545">CT-06 - Validação da Primeira Atualização de Status (Aceite)</h2>
-<ul data-start="2547" data-end="2721">
-<li data-start="2547" data-end="2600">
-<strong data-start="2549" data-end="2585">História de Usuário Relacionada:</strong> 1. Sr. Joaquim
-</li>
-<li data-start="2601" data-end="2628">
-<strong data-start="2603" data-end="2621">Tipo de Teste:</strong> Aceite
-</li>
-<li data-start="2629" data-end="2678">
-<strong data-start="2631" data-end="2652">Técnica Aplicada:</strong> Análise de Valor de Borda
-</li>
-<li data-start="2679" data-end="2721">
-<strong data-start="2681" data-end="2699">Pré-condições:</strong> Chamado recém-criado.
-</li>
-</ul>
-<h3 data-start="2723" data-end="2744">Limites de Estado</h3>
-<ul data-start="2746" data-end="2773">
-<li data-start="2746" data-end="2773">
-Borda Inicial: Aguardando
-</li>
-</ul>
-<h3 data-start="2775" data-end="2795">Cenário de Teste</h3>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | Criar um novo chamado. | Registro criado.
-2 | Consultar imediatamente o acompanhamento. | Status exibido como "Aguardando".
+# Teste-CT-AVB-06
 
-</div></div>
-<h3 data-start="3015" data-end="3033">Dados de Teste</h3>
-<ul data-start="3035" data-end="3144">
-<li data-start="3035" data-end="3071">
-<strong data-start="3037" data-end="3050">Entradas:</strong> Evento CriarChamado.
-</li>
-<li data-start="3072" data-end="3144">
-<strong data-start="3074" data-end="3099">Resultados Esperados:</strong> Exibição da primeira borda do ciclo de vida.</li></ul><!--EndFragment-->
-</body>
-</html>
+## Técnica: Análise de Valor de Borda (AVB)
+
+# CT-06 - Validação da Primeira Atualização de Status (Aceite)
+
+- **História de Usuário Relacionada:** 1. Sr. Joaquim
+- **Tipo de Teste:** Aceite
+- **Técnica Aplicada:** Análise de Valor de Borda aplicada à borda inicial do ciclo de vida do chamado.
+- **Pré-condições:** O paciente está autenticado no aplicativo e não possui chamado ativo em andamento.
+
+## Limites de Estado
+
+A análise considera a primeira borda válida do ciclo de vida do chamado, que deve ser exibida imediatamente após a criação da solicitação.
+
+```text
+[CriarChamado] -> [Aguardando] -> [Em Atendimento] -> [Concluído]
+```
+
+- **Borda inicial válida:** status "Aguardando".
+- **Condição inválida após a criação:** chamado recém-criado ser exibido diretamente como "Em Atendimento".
+- **Condição inválida após a criação:** chamado recém-criado ser exibido diretamente como "Concluído".
+- **Regra esperada:** todo chamado recém-criado deve iniciar obrigatoriamente com status "Aguardando".
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|------|-----------------|--------------------|
+| 1 | O paciente cria um novo chamado pelo aplicativo. | O registro do chamado é criado corretamente no sistema. |
+| 2 | Consultar imediatamente a tela de acompanhamento do chamado. | O sistema exibe o status inicial exatamente como "Aguardando". |
+| 3 | Verificar se houve avanço automático indevido para "Em Atendimento". | O sistema não deve exibir o chamado como "Em Atendimento" antes do aceite da enfermagem. |
+| 4 | Verificar se houve encerramento automático indevido para "Concluído". | O sistema não deve exibir o chamado como "Concluído" sem execução da etapa de atendimento. |
+
+## Dados de Teste
+
+- **Entrada válida:** Evento CriarChamado.
+- **Status esperado na borda inicial:** Status_Chamado = "Aguardando".
+- **Status inválido após criação:** Status_Chamado = "Em Atendimento".
+- **Status inválido após criação:** Status_Chamado = "Concluído".
+
+## Resultados Esperados
+
+- O sistema deve criar o chamado com status inicial "Aguardando".
+- O sistema não deve permitir que um chamado recém-criado seja exibido diretamente como "Em Atendimento".
+- O sistema não deve permitir que um chamado recém-criado seja exibido diretamente como "Concluído".
+- A interface do Sr. Joaquim deve apresentar a primeira borda do ciclo de vida corretamente, sem avanço automático de estado.
