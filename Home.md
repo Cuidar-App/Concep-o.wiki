@@ -8,7 +8,7 @@ O **AppCuidar+** é um projeto voltado para apoiar a comunicação hospitalar, o
 
 * [[Objetivo Específicos|Objetivos específicos]]
 
-* [[Regra de Negócio|Regras de Negócios ‐ Foco na Atividade]]
+* [[Regras de Negócios|Regras de Negócios ‐ Foco na Atividade]]
 
 * [[Histórias de Usuários e Personas|Histórias de Usuários e Personas]]
 
