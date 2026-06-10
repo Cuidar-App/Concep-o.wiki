@@ -8,8 +8,18 @@ Selecione um caso de teste abaixo para visualizar suas pré-condições, cenári
 
 ###  Partição de Equivalência (PE)
 
-* [[Validação de Categorias de Solicitação do Paciente (Aceite)|Teste‐CT‐01]]
-* [[Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)|Teste‐CT‐02]]
+* [[Validação de Categorias de Solicitação do Paciente (Aceite)|Teste‐CT‐PE-01]]
+* [[Filtro de Chamados de Higiene na Visão da Enfermagem (Controle de Falha)|Teste‐CT-PE-02]]
+* [[Solicitação de Conforto pelo Paciente (Aceite)|Teste‐CT-PE-03]]
+* [[Solicitação de Dúvidas pelo Paciente (Aceite)|Teste‐CT-PE-04]]
+* [[Bloqueio de Categoria Inexistente (Controle de Falha)|Teste‐CT-PE-05]]
+* [[Bloqueio de Categoria Nula (Controle de Falha)|Teste‐CT-PE-06]]
+* [[Exibição de Chamado de Dor Forte para Enfermagem (Aceite)|Teste‐CT-PE-07]]
+* [[Exibição de Chamado de Conforto para Enfermagem (Aceite)|Teste‐CT-PE-08]]
+* [[Exibição de Chamado de Limpeza para Higiene (Aceite)|Teste‐CT-PE-09]]
+* [[Ocultação de Chamado Clínico para Higiene (Controle de Falha)|Teste‐CT-PE-10]]
+* [[Exibição do Número do Leito para Higiene (Aceite)|Teste‐CT-PE-11]]
+* [[Ocultação de Dados Clínicos para Higiene (Controle de Falha)|Teste‐CT-PE-12]]
 
 ###  Análise de Valor de Borda (AVB)
 
