@@ -6,10 +6,7 @@ O **AppCuidar+** é um projeto voltado para apoiar a comunicação hospitalar, o
 
 - [Início](Home)
 
-- **1. Apresentação do Projeto**
-  - [Objetivo do Projeto](Apresentacao-do-Projeto/Objetivo-do-Projeto)
-  - [Justificativa](Apresentacao-do-Projeto/Justificativa)
-  - [Escopo](Apresentacao-do-Projeto/Escopo)
+* [[Objetivo geral|Objetivo geral]]
 
 - **2. Histórias de Usuário**
   - [Pacientes](Historias-de-Usuario/Pacientes)
