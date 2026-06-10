@@ -20,5 +20,7 @@ O **AppCuidar+** é um projeto voltado para apoiar a comunicação hospitalar, o
 
 * [[Controle de Risco|Controle de Risco]]
 
+* [[Modelagens: Particionamento de Equivalência, Análise de Valor de Borda e Tabela de Decisão|Modelagem]]
+
 
 
