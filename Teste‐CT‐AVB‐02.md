@@ -1,4 +1,4 @@
-### CT-04 - Registro do Tempo de Atendimento da Higiene (Controle de Falha)
+### CT-02 - Registro do Tempo de Atendimento da Higiene (Controle de Falha)
 
 * **História de Usuário Relacionada:** 3. Ricardo (Equipe de Apoio e Higiene)
 * **Tipo de Teste:** Controle de Falha
