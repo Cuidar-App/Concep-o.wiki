@@ -1,6 +1,6 @@
  Técnica: Partição de Equivalência (PE)
 
-**CT-01 - Validação de Categorias de Solicitação do Paciente (Aceite)**
+## CT-01 - Validação de Categorias de Solicitação do Paciente (Aceite)
 
 *   **História de Usuário Relacionada:** 1. Sr. Joaquim (Paciente)
 *   **Tipo de Teste:** Aceite
