@@ -1,6 +1,6 @@
  **Técnica: Tabela de Decisão (TD)**
 
-**Matriz de Decisão Base para os Casos 06**
+**Matriz de Decisão Base para os Casos 02**
 
 | Condições / Variáveis | Regra 1 (Urgência) | Regra 2 (Conforto) | Regra 3 (Limpeza) | Regra 4 (Dados Inválidos) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -10,7 +10,7 @@
 | **Ação: Vibração** | Contínua | Desativada | Desativada | Desativada |
 | **Ação: Visível na Enfermagem?** | Sim | Sim | Não (RN01) | Não |
 
-### CT-06 - Visibilidade e Atendimento de Chamados por Perfil (Controle de Falha)
+### CT-02 - Visibilidade e Atendimento de Chamados por Perfil (Controle de Falha)
 
 * **História de Usuário Relacionada:** 3. Ricardo (Equipe de Apoio e Higiene)
 * **Tipo de Teste:** Controle de Falha
