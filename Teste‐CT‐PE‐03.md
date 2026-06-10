@@ -1,12 +1,31 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>Técnica: Partição de Equivalência (PE)</span></h1><h2><span>CT-03 - Solicitação de Conforto pelo Paciente (Aceite)</span></h2><ul data-spread="false"><li><span>História de Usuário Relacionada: 1. Sr. Joaquim (Paciente)</span></li><li><span>Tipo de Teste: Aceite</span></li><li><span>Técnica Aplicada: Partição de Equivalência</span></li><li><span>Pré-condições: Paciente autenticado no aplicativo.</span></li></ul><h3><span>Partições consideradas</span></h3><ul data-spread="false"><li><span>Válidas: "Conforto".</span></li><li><span>Inválidas: Categoria inexistente ou vazia.</span></li></ul><h3><span>Cenário de Teste</span></h3>
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | Acessar a tela de solicitações. | Sistema exibe as categorias disponíveis.
-2 | Selecionar "Conforto". | Solicitação é registrada.
-3 | Consultar o acompanhamento. | Status exibido como "Aguardando".
+# Técnica: Partição de Equivalência (PE)
 
-<h3><span>Dados de Teste</span></h3><ul data-spread="false"><li><span>Entradas: Categoria = Conforto.</span></li><li><span>Resultados Esperados: Registro criado com sucesso e status "Aguardando".</span></li></ul><!--EndFragment-->
-</body>
-</html>
+## CT-03 - Solicitação de Conforto pelo Paciente (Aceite)
+
+- **História de Usuário Relacionada:** 1. Sr. Joaquim (Paciente)
+- **Tipo de Teste:** Aceite
+- **Técnica Aplicada:** Partição de Equivalência
+- **Pré-condições:** O paciente está autenticado no aplicativo móvel e acessa a tela de solicitações.
+
+## Partições Consideradas
+
+| Classe de Equivalência | Dados Representativos | Resultado Esperado |
+|------------------------|----------------------|--------------------|
+| Classe válida | Categorias existentes: "Dor", "Higiene", "Conforto", "Dúvidas" | O sistema deve aceitar a solicitação e criar o chamado. |
+| Classe inválida | Categoria inexistente, vazia ou nula | O sistema deve rejeitar a solicitação e não criar chamado inválido. |
+
+Este caso de teste valida a classe válida de equivalência, utilizando a categoria "Conforto" como representante das categorias existentes.
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|:----:|-----------------|--------------------|
+| 1 | Acessar a tela de solicitações no aplicativo. | O sistema exibe as categorias disponíveis para solicitação do paciente. |
+| 2 | Selecionar a categoria "Conforto". | O sistema registra a solicitação como uma entrada válida. |
+| 3 | Consultar a tela de acompanhamento do chamado. | O status do chamado é exibido como "Aguardando". |
+
+## Dados de Teste
+
+- **Entrada válida:** Categoria = "Conforto".
+- **Classe de equivalência validada:** Categoria existente.
+- **Resultados Esperados:** O sistema cria o chamado com sucesso, registra a categoria "Conforto" e exibe o status inicial "Aguardando".
