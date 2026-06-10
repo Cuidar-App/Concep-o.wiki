@@ -4,45 +4,21 @@ O **AppCuidar+** é um projeto voltado para apoiar a comunicação hospitalar, o
 
 ## Menu
 
-- [Início](Home)
-
 * [[Objetivo geral|Objetivo geral]]
 
-- **2. Histórias de Usuário**
-  - [Pacientes](Historias-de-Usuario/Pacientes)
-  - [Enfermagem](Historias-de-Usuario/Enfermagem)
-  - [Equipe de Higiene](Historias-de-Usuario/Equipe-de-Higiene)
+* [[Objetivo Específicos|Objetivos específicos]]
 
-- **3. Requisitos do Sistema**
-  - [Requisitos Funcionais](Requisitos-do-Sistema/Requisitos-Funcionais)
-  - [Requisitos Não Funcionais](Requisitos-do-Sistema/Requisitos-Nao-Funcionais)
-  - [Regras de Negócio](Requisitos-do-Sistema/Regras-de-Negocio)
+* [[Regra de Negócio|Regras de Negócios ‐ Foco na Atividade]]
 
-- **4. Plano de Qualidade**
-  - [Atributos de Qualidade](Plano-de-Qualidade/Atributos-de-Qualidade)
-  - [Metas e Métricas](Plano-de-Qualidade/Metas-e-Metricas)
-  - [Metodologia de Validação](Plano-de-Qualidade/Metodologia-de-Validacao)
+* [[Histórias de Usuários e Personas|Histórias de Usuários e Personas]]
 
-- **5. Análise de Riscos - FMEA**
-  - [Tabela FMEA](FMEA/Tabela-FMEA)
-  - [Matriz FMEA](FMEA/Matriz-FMEA)
-  - [Modos de Falha](FMEA/Modos-de-Falha)
-  - [Ações de Controle](FMEA/Acoes-de-Controle)
+* [[Requisitos funcionais|Requisitos Funcionais e Critérios de Aceitação ‐ Foco no Sistema]]
 
-- **6. Modelagem de Testes**
-  - [Partição de Equivalência](Modelagem-de-Testes/Particao-de-Equivalencia)
-  - [Análise de Valor de Borda](Modelagem-de-Testes/Analise-de-Valor-de-Borda)
-  - [Tabela de Decisão](Modelagem-de-Testes/Tabela-de-Decisao)
+* [[Plano de Qualidade|Plano de Qualidade]]
 
-- **7. Matriz de Rastreabilidade**
-  - [Rastreabilidade de Requisitos](Matriz-de-Rastreabilidade/Rastreabilidade-de-Requisitos)
-  - [Rastreabilidade de Testes](Matriz-de-Rastreabilidade/Rastreabilidade-de-Testes)
+* [[Tabela FMEA, Matriz FMEA, modo de falha e teste/ação de controle|Análise e Controle de Risco de Produto]]
 
-- **8. Relatório de Testes**
-  - [Testes Planejados](Relatorio-de-Testes/Testes-Planejados)
-  - [Testes Executados](Relatorio-de-Testes/Testes-Executados)
-  - [Resultados dos Testes](Relatorio-de-Testes/Resultados-dos-Testes)
+* [[Controle de Risco|Controle de Risco]]
 
-- **9. Conclusão**
-  - [Considerações Finais](Conclusao/Consideracoes-Finais)
-  - [Aprendizados](Conclusao/Aprendizados)
+
+
