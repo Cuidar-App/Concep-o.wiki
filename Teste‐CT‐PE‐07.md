@@ -1,6 +1,6 @@
 # Técnica: Partição de Equivalência (PE)
 
-## CT-10 - Bloqueio de Categoria Nula (Controle de Falha)
+## CT-07 - Bloqueio de Categoria Nula (Controle de Falha)
 
 - **História de Usuário Relacionada:** 1. Sr. Joaquim (Paciente)
 - **Tipo de Teste:** Controle de Falha
