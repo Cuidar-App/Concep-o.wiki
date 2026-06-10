@@ -1,44 +1,38 @@
-<html>
-<body>
-<!--StartFragment--><h2 data-start="44" data-end="113">CT-03 - Aceite do Chamado na Borda Inicial do Atendimento (Aceite)</h2>
-<ul data-start="115" data-end="325">
-<li data-start="115" data-end="183">
-<strong data-start="117" data-end="153">História de Usuário Relacionada:</strong> 2. Enfª. Cláudia (Enfermagem)
-</li>
-<li data-start="184" data-end="211">
-<strong data-start="186" data-end="204">Tipo de Teste:</strong> Aceite
-</li>
-<li data-start="212" data-end="261">
-<strong data-start="214" data-end="235">Técnica Aplicada:</strong> Análise de Valor de Borda
-</li>
-<li data-start="262" data-end="325">
-<strong data-start="264" data-end="282">Pré-condições:</strong> Existe um chamado com status "Aguardando".
-</li>
-</ul>
-<h3 data-start="327" data-end="357">Limites de Estados Válidos</h3>
-<ul data-start="359" data-end="419">
-<li data-start="359" data-end="386">
-Borda Inicial: Aguardando
-</li>
-<li data-start="387" data-end="419">
-Borda Seguinte: Em Atendimento
-</li>
-</ul>
-<h3 data-start="421" data-end="441">Cenário de Teste</h3>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | A enfermeira visualiza um chamado com status "Aguardando". | O status é exibido corretamente.
-2 | A enfermeira executa o aceite do chamado. | O sistema realiza a transição para "Em Atendimento".
-3 | Consultar o status atualizado. | O valor exibido corresponde exatamente à borda "Em Atendimento".
+# Teste-CT-AVB-03
 
-</div></div>
-<h3 data-start="838" data-end="856">Dados de Teste</h3>
-<ul data-start="858" data-end="984">
-<li data-start="858" data-end="896">
-<strong data-start="860" data-end="873">Entradas:</strong> Evento AceitarChamado.
-</li>
-<li data-start="897" data-end="984">
-<strong data-start="899" data-end="924">Resultados Esperados:</strong> Transição válida da primeira para a segunda borda do ciclo.</li></ul><!--EndFragment-->
-</body>
-</html>
+## Técnica: Análise de Valor de Borda (AVB)
+
+# CT-03 - Aceite do Chamado na Borda Inicial do Atendimento (Aceite)
+
+- **História de Usuário Relacionada:** 2. Enfª. Cláudia (Enfermagem)
+- **Tipo de Teste:** Aceite
+- **Técnica Aplicada:** Análise de Valor de Borda aplicada ao limite de transição inicial do ciclo de atendimento.
+- **Pré-condições:** Existe um chamado registrado no sistema com status inicial "Aguardando".
+
+## Limites de Estados Válidos
+
+A análise considera a borda inicial do ciclo de atendimento, em que o chamado deixa o estado de espera e passa a ser assumido pela enfermagem.
+
+```text
+[Aguardando] -> [Em Atendimento]
+```
+
+- **Borda inicial válida:** status "Aguardando".
+- **Borda seguinte válida:** status "Em Atendimento".
+- **Condição inválida próxima da borda:** tentativa de aceitar novamente um chamado que já está em "Em Atendimento".
+- **Regra esperada:** somente chamados com status "Aguardando" podem ser aceitos pela enfermagem.
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|------|-----------------|--------------------|
+| 1 | A enfermeira visualiza um chamado com status "Aguardando". | O sistema exibe corretamente o chamado na borda inicial do atendimento. |
+| 2 | A enfermeira executa o aceite do chamado. | O sistema realiza a transição válida de "Aguardando" para "Em Atendimento". |
+| 3 | Consultar o status atualizado do chamado. | O valor exibido corresponde exatamente à borda seguinte: "Em Atendimento". |
+| 4 | Tentar executar novamente o aceite no mesmo chamado já em "Em Atendimento". | O sistema bloqueia a duplicidade de aceite, mantendo o status atual e evitando nova transição indevida. |
+
+## Dados de Teste
+
+- **Entrada válida:** Evento AceitarChamado com Status_Atual = "Aguardando".
+- **Entrada inválida próxima da borda:** Evento AceitarChamado com Status_Atual = "Em Atendimento".
+- **Resultados Esperados:** O sistema deve permitir a transição apenas quando o chamado estiver na borda inicial "Aguardando". Após o aceite, o status deve ser atualizado para "Em Atendimento". Qualquer tentativa de novo aceite sobre chamado já assumido deve ser bloqueada para evitar duplicidade no atendimento.
