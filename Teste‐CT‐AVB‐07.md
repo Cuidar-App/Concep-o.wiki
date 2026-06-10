@@ -1,41 +1,47 @@
-<html>
-<body>
-<!--StartFragment--><h2 data-start="3151" data-end="3213">CT-07 - Tempo de Atendimento na Borda de 1 Segundo (Aceite)</h2>
-<ul data-start="3215" data-end="3399">
-<li data-start="3215" data-end="3284">
-<strong data-start="3217" data-end="3253">História de Usuário Relacionada:</strong> 3. Ricardo (Equipe de Higiene)
-</li>
-<li data-start="3285" data-end="3312">
-<strong data-start="3287" data-end="3305">Tipo de Teste:</strong> Aceite
-</li>
-<li data-start="3313" data-end="3362">
-<strong data-start="3315" data-end="3336">Técnica Aplicada:</strong> Análise de Valor de Borda
-</li>
-<li data-start="3363" data-end="3399">
-<strong data-start="3365" data-end="3383">Pré-condições:</strong> Chamado aberto.
-</li>
-</ul>
-<h3 data-start="3401" data-end="3421">Limites de Tempo</h3>
-<ul data-start="3423" data-end="3457">
-<li data-start="3423" data-end="3457">
-Borda Inferior Válida: 1 segundo
-</li>
-</ul>
-<h3 data-start="3459" data-end="3479">Cenário de Teste</h3>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | Abrir chamado às 15:00:00. | Registro criado.
-2 | Concluir às 15:00:01. | Sistema aceita a conclusão.
-3 | Consultar auditoria. | Diferença registrada em 1 segundo.
+# Teste-CT-AVB-07
 
-</div></div>
-<h3 data-start="3743" data-end="3761">Dados de Teste</h3>
-<ul data-start="3763" data-end="3854">
-<li data-start="3763" data-end="3799">
-<strong data-start="3765" data-end="3778">Entradas:</strong> 15:00:00 → 15:00:01.
-</li>
-<li data-start="3800" data-end="3854">
-<strong data-start="3802" data-end="3827">Resultados Esperados:</strong> Tempo positivo registrado.</li></ul><!--EndFragment-->
-</body>
-</html>
+## Técnica: Análise de Valor de Borda (AVB)
+
+# CT-07 - Tempo de Atendimento na Borda de 1 Segundo (Aceite)
+
+- **História de Usuário Relacionada:** 3. Ricardo (Equipe de Higiene)
+- **Tipo de Teste:** Aceite
+- **Técnica Aplicada:** Análise de Valor de Borda aplicada ao menor tempo válido de atendimento.
+- **Pré-condições:** Existe um chamado de limpeza aberto, com hora de abertura registrada pelo sistema.
+
+## Limites de Tempo
+
+A análise considera o menor tempo válido permitido para registrar a conclusão de um atendimento de higiene.
+
+```text
+Tempo de Atendimento = Hora_Conclusao - Hora_Abertura
+```
+
+- **Valor inválido abaixo da borda válida:** t = 0 segundos.
+- **Borda inferior válida:** t = 1 segundo.
+- **Valor imediatamente acima da borda inferior:** t = 2 segundos.
+- **Regra esperada:** o tempo de atendimento deve ser positivo, ou seja, maior que 0 segundo.
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|------|-----------------|--------------------|
+| 1 | Abrir um chamado de limpeza às 15:00:00. | O sistema cria o registro do chamado com Hora_Abertura = 15:00:00. |
+| 2 | Concluir o chamado às 15:00:01. | O sistema aceita a conclusão, pois o tempo calculado é de 1 segundo, representando a borda inferior válida. |
+| 3 | Consultar o registro de auditoria. | O sistema registra Tempo_Atendimento = 1 segundo. |
+| 4 | Tentar registrar a conclusão no mesmo horário da abertura, às 15:00:00. | O sistema rejeita ou sinaliza o registro como inválido, pois t = 0 segundos não representa tempo de atendimento positivo. |
+| 5 | Concluir um chamado às 15:00:02, considerando abertura às 15:00:00. | O sistema aceita a conclusão, pois t = 2 segundos está imediatamente acima da borda inferior válida. |
+
+## Dados de Teste
+
+- **Entrada inválida abaixo da borda:** Hora_Abertura = 15:00:00; Hora_Conclusao = 15:00:00; Tempo_Atendimento = 0 segundos.
+- **Entrada válida na borda inferior:** Hora_Abertura = 15:00:00; Hora_Conclusao = 15:00:01; Tempo_Atendimento = 1 segundo.
+- **Entrada válida acima da borda inferior:** Hora_Abertura = 15:00:00; Hora_Conclusao = 15:00:02; Tempo_Atendimento = 2 segundos.
+
+## Resultados Esperados
+
+- O sistema deve rejeitar ou sinalizar registros com Tempo_Atendimento = 0 segundos.
+- O sistema deve aceitar o registro com Tempo_Atendimento = 1 segundo, por ser a menor borda válida.
+- O sistema deve aceitar o registro com Tempo_Atendimento = 2 segundos, por estar acima da borda inferior.
+- O banco de dados deve registrar corretamente Hora_Abertura, Hora_Conclusao e Tempo_Atendimento.
+- O tempo registrado deve ser sempre positivo para fins de auditoria.
