@@ -10,7 +10,7 @@
 | **Ação: Vibração** | Contínua | Desativada | Desativada | Desativada |
 | **Ação: Visível na Enfermagem?** | Sim | Sim | Não (RN01) | Não |
 
-### CT-05 - Regras de Notificação e Cores para Enfermagem (Aceite)
+### CT-01 - Regras de Notificação e Cores para Enfermagem (Aceite)
 
 * **História de Usuário Relacionada:** 2. Enfª. Cláudia (Enfermagem)
 * **Tipo de Teste:** Aceite
