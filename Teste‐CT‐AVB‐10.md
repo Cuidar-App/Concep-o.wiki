@@ -1,41 +1,47 @@
-<html>
-<body>
-<!--StartFragment--><h2 data-start="5361" data-end="5413">CT-10 - Sincronização no Limite de RNF01 (Aceite)</h2>
-<ul data-start="5415" data-end="5587">
-<li data-start="5415" data-end="5459">
-<strong data-start="5417" data-end="5453">História de Usuário Relacionada:</strong> RNF01
-</li>
-<li data-start="5460" data-end="5487">
-<strong data-start="5462" data-end="5480">Tipo de Teste:</strong> Aceite
-</li>
-<li data-start="5488" data-end="5537">
-<strong data-start="5490" data-end="5511">Técnica Aplicada:</strong> Análise de Valor de Borda
-</li>
-<li data-start="5538" data-end="5587">
-<strong data-start="5540" data-end="5558">Pré-condições:</strong> Serviço de mensageria ativo.
-</li>
-</ul>
-<h3 data-start="5589" data-end="5610">Limites Temporais</h3>
-<ul data-start="5612" data-end="5650">
-<li data-start="5612" data-end="5650">
-Borda Superior Permitida: 5 segundos
-</li>
-</ul>
-<h3 data-start="5652" data-end="5672">Cenário de Teste</h3>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Passo | Ação do Usuário | Resultado Esperado
--- | -- | --
-1 | Paciente abre um chamado. | Registro criado.
-2 | Monitorar o painel da enfermagem. | Atualização recebida.
-3 | Medir o tempo de propagação. | Atualização ocorre em até 5 segundos.
+# Teste-CT-AVB-10
 
-</div></div>
-<h3 data-start="5952" data-end="5970">Dados de Teste</h3>
-<ul data-start="5972" data-end="6106">
-<li data-start="5972" data-end="6018">
-<strong data-start="5974" data-end="5987">Entradas:</strong> Evento de abertura de chamado.
-</li>
-<li data-start="6019" data-end="6106">
-<strong data-start="6021" data-end="6046">Resultados Esperados:</strong> Atendimento ao RNF01.</li></ul><!--EndFragment-->
-</body>
-</html>
+## Técnica: Análise de Valor de Borda (AVB)
+
+# CT-10 - Sincronização no Limite de RNF01 (Aceite)
+
+- **História de Usuário Relacionada:** RNF01
+- **Tipo de Teste:** Aceite
+- **Técnica Aplicada:** Análise de Valor de Borda aplicada ao limite máximo de sincronização em tempo real.
+- **Pré-condições:** Serviço de mensageria ativo e painéis conectados em tempo real.
+
+## Limites Temporais
+
+A análise considera o tempo máximo permitido para que a abertura de um chamado seja refletida no painel da enfermagem, conforme RNF01.
+
+```text
+Tempo de Sincronização <= 5 segundos
+```
+
+- **Valor imediatamente antes da borda superior:** t = 4,99 segundos.
+- **Borda superior permitida:** t = 5,00 segundos.
+- **Valor acima da borda superior:** t = 5,01 segundos.
+- **Regra esperada:** a atualização do chamado deve ocorrer em até 5 segundos após sua abertura.
+
+## Cenário de Teste
+
+| Passo | Ação do Usuário | Resultado Esperado |
+|------|-----------------|--------------------|
+| 1 | O paciente abre um chamado pelo aplicativo. | O sistema cria o registro do chamado corretamente. |
+| 2 | Monitorar o painel da enfermagem após a criação do chamado. | O painel deve receber a atualização do chamado em tempo real. |
+| 3 | Medir uma sincronização ocorrida em 4,99 segundos. | O sistema atende ao RNF01, pois a atualização ocorreu antes da borda superior. |
+| 4 | Medir uma sincronização ocorrida exatamente em 5,00 segundos. | O sistema ainda atende ao RNF01, pois a atualização ocorreu no limite máximo permitido. |
+| 5 | Medir uma sincronização ocorrida em 5,01 segundos. | O sistema deve registrar ou sinalizar falha de atendimento ao RNF01, pois ultrapassou o limite permitido. |
+
+## Dados de Teste
+
+- **Entrada válida antes da borda:** Evento CriarChamado; Tempo_Sincronizacao = 4,99 segundos.
+- **Entrada válida na borda superior:** Evento CriarChamado; Tempo_Sincronizacao = 5,00 segundos.
+- **Entrada inválida acima da borda:** Evento CriarChamado; Tempo_Sincronizacao = 5,01 segundos.
+
+## Resultados Esperados
+
+- O sistema deve considerar válida a sincronização realizada em 4,99 segundos.
+- O sistema deve considerar válida a sincronização realizada exatamente em 5,00 segundos.
+- O sistema deve sinalizar falha de RNF01 quando a sincronização ocorrer em 5,01 segundos.
+- O painel da enfermagem deve receber o chamado dentro do tempo máximo permitido.
+- O tempo de sincronização deve ser registrado para fins de auditoria e validação do requisito não funcional.
